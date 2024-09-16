@@ -71,7 +71,7 @@ ssh username@sphinx.ag.utk.edu
 * [Lab - Read QC and trimming](https://github.com/mestato/EPP622_2024/wiki/Lab:-Short-read-variation-I-%E2%80%90-Read-QC-and-trimming)
 * [Lab - Read mapping](https://github.com/mestato/EPP622_2024/wiki/Lab:-Short-read-variation-II-Read-mapping-and-Loops)
 
-### Class 9. Tuesday September 17 - Read mapping
+### Class 9. Tuesday September 17 - Read trimming and mapping
 * In person and recorded.
 * [Slides](https://docs.google.com/presentation/d/1yudck9OB-04D8aGgRJEYsxPIZTobkuoPPT7NlIxcVyg/edit#slide=id.g155eaffb84a_0_694) - Read Mapping and secure copy
 * [Video of lecture](https://utk.instructuremedia.com/embed/ac589b1f-82a1-481a-9239-23a30e1555c6) - We will be going through trimming and read mapping labs in this class so not a bad idea to go through this lecture video if you haven't already
