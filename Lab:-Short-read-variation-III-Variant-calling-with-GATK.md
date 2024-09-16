@@ -88,16 +88,17 @@ In addition to GATK, we'll be using some tools from [Picard](https://broadinstit
 #### Supporting files
 
 > [!NOTE]
-> _You do not need to run this step, these files are already in the reference folder_
+> _You do not need to run this particular step, these files are already in the reference folder_
 
-We use [samtools faidx](http://www.htslib.org/doc/samtools-faidx.html) and [Picard CreateSequenceDictionary](https://gatk.broadinstitute.org/hc/en-us/articles/5358872471963-CreateSequenceDictionary-Picard) to make a an index (`.fai`) and sequence dictionary (`.dict`) for our reference.
+We use [samtools faidx](http://www.htslib.org/doc/samtools-faidx.html) and [CreateSequenceDictionary](https://gatk.broadinstitute.org/hc/en-us/articles/5358872471963-CreateSequenceDictionary-Picard) to make a an index (`.fai`) and sequence dictionary (`.dict`) for our reference.
 
 ``` bash
 spack load samtools@1.15.1
 
 samtools faidx /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz
 
-/pickett_shared/software/gatk-4.2.6.1/gatk CreateSequenceDictionary -R /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz
+/pickett_shared/software/gatk-4.2.6.1/gatk CreateSequenceDictionary \
+	-R /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz
 ```
 
 ### Prep
@@ -111,10 +112,10 @@ cd 4_gatk
 ln -s $(readlink -e ../3_bwa/*_sorted.RG.*) ./
 
 # link some relevant reference genome files
-ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz .
-ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.gzi .
-ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.fai .
-ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.dict .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz . # The compressed reference file
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.gzi . # The bgzip index for the reference
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.fai . # The genome index from samtools faidx
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.dict . # The sequence dictionary from CreateSequenceDictionary
 
 ```
 
@@ -142,10 +143,15 @@ Using GATK's [HaplotypeCaller](https://gatk.broadinstitute.org/hc/en-us/articles
 
 > [!NOTE]
 > `-R` is the reference file used to create the alignments.
+>
 > `-I` is the input BAM you want to call variants for.
+>
 > `-O` is what file you want to write the output to.
+>
 > `-bamout` outputs the reads and pseudo-haplotypes that were realigned when calling variants. (We will take a look at this file in a little while)
+>
 > `-L` is the interval where you would like to call variants.
+>
 > If you do not provide an `-L` argument, `HaplotypeCaller` will call variants on the entire genome.
 
 If you use something like `less` to browse through the resulting VCF (Variant Call Format) file, you'll see a large amount of header information on the lines that start with `##`. That information is relevant to downstream tools, but isn't very interesting to us right now. Let's look at the first few lines after that header.
@@ -186,8 +192,11 @@ We'll also use the `-bamout` option to generate a BAM that contains the reads as
 
 > [!Note]
 > `-ERC GVCF` (or `--emit-ref-confidence GVCF`) instructs the tool to output the GVCF format.
+>
 > This time, we named the output `[...].g.vcf` so we know this is a genomic VCF.
+>
 > We did _not_ use `-L` this time, so we called variants for the whole genome.
+>
 > `-R` and `-I` are the same as before.
 
 The GVCF (Genomic Variant Call Format) is similar to the VCF, but it reports _every_ site. Try taking a look at the first few entries like we did with the VCF above. In the GVCF, there are also lines that don't describe variants but instead describe stretches of the genome and the quality of the base calls in the BAM. These are used later to compare different samples to each other without having to dive back in to every sample's BAM to check if it was reference type or had missing/low quality data at that site.
