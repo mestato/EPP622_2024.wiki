@@ -23,10 +23,14 @@ Navigate to your `3_bwa` folder where you have your sorted BAM data.
 
 > [!NOTE]
 > `--INPUT` is your sorted BAM file
+>
 > `--OUTPUT` is the name of your new file that will have RG data
 > `--RGSM` is the name of the sample the input belongs to 
+>
 > `--RGLB` is the name of the library this sample belongs to.
+>
 > `--RGPL` is the name of the platform that was used to create these reads (e.g. Illumina, PacBio, etc.)
+>
 > `--RGPU` is (intended to be) the the platform unit that describes exactly which flowcell, lane, and sample multiplex barcode was used when the reads were created.
 >
 > In our case, we are just setting the `RGPU` field to the name of the sample, which will be fine for our purposes. If our experiment was more complex, we would be using more specific information here.
@@ -83,7 +87,7 @@ In addition to GATK, we'll be using some tools from [Picard](https://broadinstit
 
 #### Supporting files
 
-> [!Warning]
+> [!NOTE]
 > _You do not need to run this step, these files are already in the reference folder_
 
 We use [samtools faidx](http://www.htslib.org/doc/samtools-faidx.html) and [Picard CreateSequenceDictionary](https://gatk.broadinstitute.org/hc/en-us/articles/5358872471963-CreateSequenceDictionary-Picard) to make a an index (`.fai`) and sequence dictionary (`.dict`) for our reference.
@@ -116,7 +120,9 @@ ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_ge
 
 > [!NOTE]
 > `readlink` resolves a relative path into a canonical path from root, so you don't have to worry if you relocate your symbolic link file, it will still point to the same file (as long as that other file doesn't move!)
+>
 > See `man readlink` for more on how to use it.
+
 ### Variant Calling
 
 #### On a Single Sample
@@ -215,9 +221,6 @@ ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.dict) .
 # create symlinks to the GVCFs
 ln -s /pickett_sphinx/teaching/EPP622_2024/analyses/GVCFs/*.g.vcf .
 ```
-
-> [!NOTE]
-> Here, `readlink` 
 
 Now we need to tell GATK which samples to use when calling SNPs. One way to do that is to supply every GVCF as an argument. We can make a script that can build a script with those arguments automatically with a for loop like this:
 
@@ -319,7 +322,7 @@ Additionally, they recommend to that we filter the SNPs and INDELs separately, b
 	--filter-name "MQ_filter" --filter-expression "MQ < 40.0" \
 	--filter-name "SOR_filter" --filter-expression "SOR > 4.0" \
 	--filter-name "MQRankSum" --filter-expression "MQRankSum < -12.5" \
-	--filter-name "ReadPosRankSum" --filter-expression "ReadPosRankSum < -8.0" 
+	--filter-name "ReadPosRankSum" --filter-expression "ReadPosRankSum < -8.0"
 ```
 
 
