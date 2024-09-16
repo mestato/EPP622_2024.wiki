@@ -63,7 +63,7 @@ ssh username@sphinx.ag.utk.edu
 * [Class 7 Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=3d4c817e-189a-44e6-a1d8-b1e7014eaaf1)
 
 
-### Class 8. Thursday September 12 - Read mapping
+### Class 8. Thursday September 12 - For loops and Quality check
 * In person and recorded.
 * [Slides](https://docs.google.com/presentation/d/1yudck9OB-04D8aGgRJEYsxPIZTobkuoPPT7NlIxcVyg/edit#slide=id.g155eaffb84a_0_694) - Read Mapping and secure copy
 * [Video of lecture](https://utk.instructuremedia.com/embed/ac589b1f-82a1-481a-9239-23a30e1555c6) - Because we are a bit behind on the labs, we'll do lab only in class. Please plan to review the slides and watch the lecture.
