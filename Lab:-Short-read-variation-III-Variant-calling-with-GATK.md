@@ -207,13 +207,13 @@ The tradeoff with this approach it that we can't use the GVCF directly for analy
 cp <your_read_set>.g.vcf /pickett_sphinx/teaching/EPP622_2024/analyses/GVCFs/
 ```
 
-## Re-Calling SNPs with GVCFs and Multiple Samples
+## Calling Variants with GVCFs and Multiple Samples
 
 Now that we've got several samples' GVCFs, we can call variants on the group of them.
 
 ### CombineGVCFs
 
-First, we need to gather our GVCFs together into one file using [GATK CombineGVCFs](https://gatk.broadinstitute.org/hc/en-us/articles/5358891439771-CombineGVCFs).
+Before we can call variants, we need to gather our GVCFs together into one file using [GATK CombineGVCFs](https://gatk.broadinstitute.org/hc/en-us/articles/5358891439771-CombineGVCFs).
 
 First, let's create a new folder for this step and link our GVCF files.
 
