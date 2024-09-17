@@ -156,7 +156,6 @@ do
     bwa mem -t 6 \
     /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz \
     ${basename}.fastq \
-    | samtools view -bSh \
     | samtools sort \
     -@ 3 -m 4G \
     -o ${basename}_sorted.bam
@@ -181,8 +180,7 @@ do
     bwa mem -t 6 \
     /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz \
     ${basename}_1.fastq \ #hardcode in "_1" 
-    ${basename}_2.fastq \ #hardcode in "_2" 
-    | samtools view -bSh \
+    ${basename}_2.fastq \ #hardcode in "_2"
     | samtools sort \
     -@ 3 -m 4G \
     -o ${basename}_sorted.bam
