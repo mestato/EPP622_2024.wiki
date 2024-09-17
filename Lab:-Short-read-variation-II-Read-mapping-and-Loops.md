@@ -77,7 +77,9 @@ echo $(cat <your_assigned_read_set>-trimmed.fastq | wc -l)/4 | bc
 ```
 % reads mapped = (total # of reads mapped from flagstat)/(total number of reads from bc command) * 100
 
-### For your reference - Using loops to run `bwa` (or any program) on multiple files.
+### DIY - Using loops to run `bwa` (or any program) on multiple files.
+
+_Highly recommended to try and run on your own if you are planning to run bioinformatic programs on many files in your own research_
 
 In this lab, you are running each program on a single file. In reality, you will have dozens of files, and typing out the command for each file is tedious and cumbersome. Instead, we can use a for loop to run a program through all our files.
 
