@@ -174,16 +174,11 @@ Let's see an example:
 ```bash
 for file in *_1.fastq
 do
-    basename=$(echo "$file" | sed 's/_1.fastq//') 
+    basename=$(echo "$file" | sed 's/_1.fastq//')
     echo $basename #you will get SRR### instead of SRR###_1 like in the previous example
 
     bwa mem -t 6 \
-    /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz \
-    ${basename}_1.fastq \ #hardcode in "_1" 
-    ${basename}_2.fastq \ #hardcode in "_2"
-    | samtools sort \
-    -@ 3 -m 4G \
-    -o ${basename}_sorted.bam
+    /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz ${basename}_1.fastq ${basename}_2.fastq | samtools sort -@ 3 -m 4G -o ${basename}_sorted.bam
 
 done
 ```
