@@ -48,9 +48,7 @@ spack load samtools@1.9%gcc@8.4.1
 bwa mem -t 3 \
 solenopsis_genome_index/solenopsis_invicta_genome.fa.gz \
 <your_assigned_read_set>-trimmed.fastq \
-| samtools view -bSh \
-| samtools sort \
--@ 3 -m 4G \
+| samtools sort -@ 3 -m 4G \
 -o <your_assigned_read_set>_sorted.bam 
 ```
 * `-t` is used to specify the number of threads to run the job (bwa) 
