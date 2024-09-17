@@ -62,8 +62,10 @@ solenopsis_genome_index/solenopsis_invicta_genome.fa.gz \
 Once the command stops running, you can extract stats from your sorted.bam file using `samtools flagstat` and output to a separate file.
 
 ```bash
-samtools flagstat <your_assigned_read_set>_sorted.bam > <your_assigned_read_set>_sorted.stats
+samtools flagstat SRR6922447_sorted.bam > SRR6922447_sorted.bam.stats
 ```
+
+NOTE - use your own bam file
 
 Open up your `sorted.stats` file using `cat` to view various statistics. You may notice the % of reads mapped, and this value may be very high (>99% reads mapped). However, the percentage is wrong because `bwa` only counts reads that map to the reference as input reads.
 
