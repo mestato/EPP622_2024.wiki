@@ -52,7 +52,7 @@ solenopsis_genome_index/solenopsis_invicta_genome.fa.gz \
 -o <your_assigned_read_set>_sorted.bam 
 ```
 * `-t` is used to specify the number of threads to run the job (bwa) 
-* `samtools view -bSh` is used to convert the output from a SAM file to a BAM file with a header 
+* `samtools sort` is used to convert and sort the output from a SAM file to a BAM file with a header 
 * `-@` and `-m` designates the number of threads to run the job and memory per thread (samtools)
 
 **NOTE** - It takes about 5 minutes to run this command. It may take longer for you depending upon the number of reads in your assigned fastq file.
