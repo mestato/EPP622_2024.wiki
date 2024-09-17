@@ -72,6 +72,13 @@ This program outputs results in `.zip` and `.html` formats. We can't inspect the
 scp <your_username>@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/analyses/<your_username>/1_fastqc/\*html .
 ```
 
+> [!NOTE]
+What if you want to quality check a bunch of fastq files and generate a neat report to share it with your collaborators? That's where Multiqc comes into play. It takes the `.zip` files created by fastqc as input and generates a single interactive report for all the samples. I have generated a report which is present here -
+```bash
+/pickett_sphinx/teaching/EPP622_2024/analyses/multiqc/output/s_invicta_GBS_multiqc.html
+```
+Please `scp` this file to your local computer and open it.
+
 ## 4. Running Skewer
 
 [Skewer](https://github.com/relipmoc/skewer) is a fast and accurate adapter trimmer for next-generation sequencing paired-end reads. It has several features such as detecting and removing adapter sequences, trimming sequences based on phred quality scores etc. Now, go to your personal analyses directory and make a new directory -
