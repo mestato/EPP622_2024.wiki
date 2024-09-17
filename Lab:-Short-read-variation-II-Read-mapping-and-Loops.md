@@ -75,6 +75,9 @@ To rectify this, we can use the `bc` calculator tool to calculate the total numb
 spack load bc%gcc@8.4.1
 echo $(cat <your_assigned_read_set>-trimmed.fastq | wc -l)/4 | bc
 ```
+
+So, `cat` is concatenating the fastq file and then we are piping the whole file to `wc -l` which gives us the number of lines in the file. And the number of lines in my trimmed file are `7485964`. However, this is just a string, bash doesn't have the capability to recognize that it's a mathematical operation. So, the string `7485964/4` is piped to `bc` which converts it into a mathematical equation and actually divides the number `7485964` by `4`
+
 % reads mapped = (total # of reads mapped from flagstat)/(total number of reads from bc command) * 100
 
 ### DIY - Using loops to run `bwa` (or any program) on multiple files.
