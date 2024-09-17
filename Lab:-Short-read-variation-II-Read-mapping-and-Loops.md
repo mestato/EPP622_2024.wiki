@@ -73,7 +73,7 @@ To rectify this, we can use the `bc` calculator tool to calculate the total numb
 
 ```bash
 spack load bc%gcc@8.4.1
-echo $(cat <your_assigned_read_set>-trimmed.fastq | wc -l)/4 | bc
+echo $(wc -l <your_assigned_read_set>-trimmed.fastq)/4 | bc
 ```
 % reads mapped = (total # of reads mapped from flagstat)/(total number of reads from bc command) * 100
 
