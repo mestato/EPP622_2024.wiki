@@ -107,7 +107,7 @@ Skewer is installed locally on sphinx therefore, we won't have to use Spack to l
 `-l` stands for minimum length of sequence we want to keep in our analyses    
 `-Q` is the minimum mean quality score (Phred score) of the sequence (across the entire read length)
 
-**Note**: Here we use Q 30 as an illustrative example because the data is already very high quality. In some instances, Q 30 may be considered on the more strict end of trimming thresholds (see Del Fabbro et al. 2013).
+**Note**: Here we use Q 30 as an illustrative example because the data is already very high quality. In some instances, Q 30 may be considered on the more strict end of trimming thresholds.
 
 Say you wanted to trim all the files using a for loop. Here is an example of how to do that:
 ```bash
@@ -123,7 +123,7 @@ do
 done
 ```
 
-## 5. Run fastqc on trimmed files
+## 5. Run fastqc on trimmed files - DIY
 
 Now that we have trimmed our sequence file, let's check it's quality using fastqc. Since, we already have the `fastqc` loaded using Spack we don't have to do that again.
 ```bash
