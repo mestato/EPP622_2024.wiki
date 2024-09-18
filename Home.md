@@ -88,3 +88,4 @@ ssh username@sphinx.ag.utk.edu
 ### Class 11. Tuesday September 24 - Variant impact
 * In person and recorded
 * [Slides on Data Management](https://docs.google.com/presentation/d/1txiz0w5861DrN_Bfo2wwnN-GYKZIzgGix2e-N-pHOVw/edit#slide=id.g14929233511_0_148)
+* [Slides on vcf file format](https://docs.google.com/presentation/d/1wBxHWb1JSrjGwiv7ZoSkf_Ctxk-rnvCO9XS6U_RjEyQ/edit#slide=id.g156938ca582_0_1438)
