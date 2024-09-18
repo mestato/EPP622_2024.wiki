@@ -79,3 +79,12 @@ ssh username@sphinx.ag.utk.edu
 * [Lab - Read mapping](https://github.com/mestato/EPP622_2024/wiki/Lab:-Short-read-variation-II-Read-mapping-and-Loops)
 * [Class Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=b4a4e291-1d2f-40e9-a29b-b1ee014faa1b)
 
+### Class 10. Thursday September 19 - Variant calling
+* In person and recorded.
+* [Slides on Project Organization](https://docs.google.com/presentation/d/1iDAPbcq44WUxX3NFBjFCUqyiyA7Fu1dAUf9hzMRoT9A/edit#slide=id.g14929233511_0_124)
+* [Slides on Variant Calling](https://docs.google.com/presentation/d/1aUn9S8e3NeKc5rpIudZMALSDuWROfJ5t5Vn8RU2p0kE/edit#slide=id.g156938ca582_0_1211)
+* [Lab - Variant Calling](https://github.com/mestato/EPP622_2024/wiki/Lab:-Short-read-variation-III-Variant-calling-with-GATK)
+
+### Class 11. Tuesday September 24 - Variant impact
+* In person and recorded
+* [Slides on Data Management](https://docs.google.com/presentation/d/1txiz0w5861DrN_Bfo2wwnN-GYKZIzgGix2e-N-pHOVw/edit#slide=id.g14929233511_0_148)
