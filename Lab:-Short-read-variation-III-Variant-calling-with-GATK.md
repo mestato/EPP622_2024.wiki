@@ -387,31 +387,44 @@ This is an example of how to create a new VCF with only biallelic SNP sites that
 
 We're going to look at some of the variants that `HaplotypeCaller` called using [Integrative Genome Viewer (IGV)](https://igv.org/).
 
-Online IGV doesn't support gzipped
+Online IGV doesn't support b/gzipped files, so I recommend linking the already decompressed reference file and it's index to your directory:
+
+``` bash
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.fai .
+```
 
 Use `scp` or your favorite method to copy the following files to your computer:
 
-- reference genome (.fa.gz)
-- reference bgzip index (.fa.gzi)
-- reference genome index (.fa.gz.fai)
+- solenopsis\_invicta\_genome.fa
+- solenopsis\_invicta\_genome.fa.fai
 - <your_read_set>\_sorted.RG.bam
 - <your_read_set>\_sorted.RG.bam.bai
 - <your_read_set>\_sorted.RG.realigned.bam
 - <your_read_set>\_sorted.RG.realigned.bai
-- <your_read_set>_NC_052664.1.vcf
+- <your_read_set>\_NC\_052664.1.vcf
 
-I recommend putting them all into one archive so you can move them easily:
+## Tarball Compression
+I recommend putting them all into one archive so you can move them easily. Then you can use `readlink` to get the path to your archive to copy it easily.
 
 ``` bash
-tar -hcf igv_files.tar solenopsis_invicta_genome.* SRR6922447_sorted* SRR6922447_NC_052664.1.vcf
+tar -hczf igv_files.tar.gz solenopsis_invicta_genome.* SRR6922447_sorted* SRR6922447_NC_052664.1.vcf
+readlink -e ./igv_files.tar.gz
 ```
 
-Navigate to the [Online IGV app](https://igv.org/app/).
+> [!Note]
+> If you are using Windows, you will need [7Zip](https://www.7-zip.org/) or some other way to extract your `igv_files.tar.gz` file.
+>
+> If you are using Mac, you can extract the archive from the command line with `tar -xvf igv_files.tar.gz`, or you can simply navigate to the file and double click on it to open it.
+>
+> If you can't figure out how to extract your files, I recommend falling back on transferring them one-by-one instead.
 
-Click `Genome` and select `Local File...`. Navigate to your reference and index files, _select all three of them_, and confirm. You should see the _S. invicta_ chromosomes appear near the top of the page.
+The transfer will take a few minutes or so. Once it's done, extract your `igv_files.tar.gz`, and you'll have all of your files.
 
-Next, click `Track` and load your VCF file.
+## Online Viewer
 
-Click `Tracks` and load your `[...]_sorted.RG.bam` and `[...]_sorted.RG.bam.bai` at the same time. You should see a horizontal track appear underneath the chromosome names.
+Now, navigate to the [Online IGV app](https://igv.org/app/).
 
-Repeat the process for your realigned BAMs.
+Click `Genome` and select `Local File...`. Navigate to your reference and index files (`.fa`,`.fa.fai`), _select both of them_ (e.g. by `ctrl`- or `shift`-clicking), and confirm the selection. You should see the _S. invicta_ chromosomes appear near the top of the page.
+
+Next, click `Track` and select the rest of your files at the same time. You should see horizontal tracks appear underneath the chromosome names.
