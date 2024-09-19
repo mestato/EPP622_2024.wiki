@@ -6,7 +6,7 @@ We need to add read group (RG) information to perform our downstream analysis. W
 
 Read group data is metadata that gives more context to the alignments for downstream tools so they can do things like distinguish samples and detect errors.
 
-We're going to use `AddOrReplaceReadGroups` via GATK, but it's a program that's part of [Picard Tools](https://broadinstitute.github.io/picard/), which is bundled with GATK.
+We're going to use [AddOrReplaceReadGroups](https://gatk.broadinstitute.org/hc/en-us/articles/5358911906459-AddOrReplaceReadGroups-Picard) via GATK, but it's a program that's part of [Picard Tools](https://broadinstitute.github.io/picard/), which is bundled with GATK.
 
 Navigate to your `3_bwa` folder where you have your sorted BAM data.
 
@@ -35,7 +35,7 @@ Navigate to your `3_bwa` folder where you have your sorted BAM data.
 >
 > In our case, we are just setting the `RGPU` field to the name of the sample, which will be fine for our purposes. If our experiment was more complex, we would be using more specific information here.
 
-See [this page](https://gatk.broadinstitute.org/hc/en-us/articles/360035890671-Read-groups?id=6472) for more information on read groups.
+See You can read about the arguments for this tool [here](https://gatk.broadinstitute.org/hc/en-us/articles/5358911906459-AddOrReplaceReadGroups-Picard). Also see [this page](https://gatk.broadinstitute.org/hc/en-us/articles/360035890671-Read-groups?id=6472) for more information on read groups.
 
 If you want to save space, you can delete your old sorted BAM file because your new `[...].RG.bam` is the file you'll work with from here on.
 
