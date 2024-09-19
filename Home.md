@@ -84,6 +84,10 @@ ssh username@sphinx.ag.utk.edu
 * [Slides on Project Organization](https://docs.google.com/presentation/d/1iDAPbcq44WUxX3NFBjFCUqyiyA7Fu1dAUf9hzMRoT9A/edit#slide=id.g14929233511_0_124)
 * [Slides on Variant Calling](https://docs.google.com/presentation/d/1aUn9S8e3NeKc5rpIudZMALSDuWROfJ5t5Vn8RU2p0kE/edit#slide=id.g156938ca582_0_1211)
 * [Lab - Variant Calling](https://github.com/mestato/EPP622_2024/wiki/Lab:-Short-read-variation-III-Variant-calling-with-GATK)
+* Reading
+  * Old but a good overview - [Altmann et al 2012](https://link.springer.com/article/10.1007/s00439-012-1213-z) A beginners guide to SNP calling from high-throughput DNA-sequencing data
+  * Deep Variant may be a better option than GATK - Comparison of GATK and DeepVariant by trio sequencing
+[Lin et al 2022](https://www.nature.com/articles/s41598-022-05833-4)
 
 ### Class 11. Tuesday September 24 - Variant impact
 * In person and recorded
