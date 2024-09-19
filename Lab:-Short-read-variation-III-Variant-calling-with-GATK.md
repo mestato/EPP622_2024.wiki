@@ -57,6 +57,7 @@ Other tools will often automatically look for this file in the same directory as
 
 > [!NOTE]
 > Here's an example of what processing all of your samples with a for loop might look like. This isn't likely to be the best solution if you have a lot of data, but it would get the job done.
+>
 > _You don't need to run this, this is just an example_
 
 ``` bash
