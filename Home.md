@@ -88,6 +88,7 @@ ssh username@sphinx.ag.utk.edu
   * Old but a good overview -  A beginners guide to SNP calling from high-throughput DNA-sequencing data [Altmann et al 2012](https://link.springer.com/article/10.1007/s00439-012-1213-z)
   * Deep Variant may be a better option than GATK - Comparison of GATK and DeepVariant by trio sequencing
 [Lin et al 2022](https://www.nature.com/articles/s41598-022-05833-4)
+  * [More on the GATK pipeline we are using](https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels)
 
 ### Class 11. Tuesday September 24 - Variant impact
 * In person and recorded
