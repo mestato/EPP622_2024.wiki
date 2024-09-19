@@ -89,6 +89,7 @@ ssh username@sphinx.ag.utk.edu
   * Deep Variant may be a better option than GATK - Comparison of GATK and DeepVariant by trio sequencing
 [Lin et al 2022](https://www.nature.com/articles/s41598-022-05833-4)
   * [More on the GATK pipeline we are using](https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels)
+* [Class Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=2a8fb45e-cb8b-449e-b5f7-b1f00149fa3d)
 
 ### Class 11. Tuesday September 24 - Variant impact
 * In person and recorded
