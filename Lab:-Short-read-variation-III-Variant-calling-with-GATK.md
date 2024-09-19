@@ -241,7 +241,11 @@ ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.*) .
 ln -s /pickett_sphinx/teaching/EPP622_2024/analyses/GVCFs/*.g.vcf .
 ```
 
-Now we need to tell GATK which samples to use when calling SNPs. One way to do that is to supply every GVCF as an argument. We can make a script that can build a script with those arguments automatically with a for loop like this:
+Now we need to tell GATK which samples to use when calling variants on the dataset. There are at least two ways to do this that make sense.
+
+#### Method 1: Script to Build a Script
+
+One way to do that is to supply every GVCF as a single argument. We can make a script that can build a script with those arguments automatically with a for loop like this:
 
 ``` bash
 echo '/pickett_shared/software/gatk-4.2.6.1/gatk CombineGVCFs -R solenopsis_invicta_genome.fa.gz \'
@@ -263,14 +267,16 @@ If you create that script and run it, you will get an output like this:
 -O solenopsis_combined.g.vcf.gz
 ```
 
-Where every line with `-variant` lists one of the GVCF files. If you create a script with that and run it, then `CombineGVCFs` will run with all of your samples.
+Every line with `--variant` lists one of the GVCF files. If you that text into a script and run it, then `CombineGVCFs` will run with all of your samples.
 
-Another way to provide all of the files to GATK is by creating a file that lists all of them, and giving that file to `CombineGVCFs`.
+#### Method 2: Sample List
+Another way to provide all of the files to GATK is by creating a file that lists all of them, then giving that file to `CombineGVCFs`.
 
 ``` bash
 # create the sample list
 ls *.g.vcf > sample.list
 
+# run CombineGVCFs
 /pickett_shared/software/gatk-4.2.6.1/gatk \
 	CombineGVCFs \
 	-R solenopsis_invicta_genome.fa.gz \
@@ -309,7 +315,7 @@ For filtering variants, Broad Institute recommends using their variant quality s
 
 ### Hard Filtering
 
-We'll use [GATK VariantFiltration](https://gatk.broadinstitute.org/hc/en-us/articles/5358873312539-VariantFiltration) to filter out reads that we think aren't real.
+We'll use [GATK VariantFiltration](https://gatk.broadinstitute.org/hc/en-us/articles/5358873312539-VariantFiltration) to filter out sites that we think aren't real.
 
 #### Basic filters
 
