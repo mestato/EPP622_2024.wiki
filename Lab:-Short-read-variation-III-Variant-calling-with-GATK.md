@@ -235,10 +235,7 @@ mkdir 5_gatk_combine
 cd 5_gatk_combine
 
 # symlink our reference genome and required other supporting files
-ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.fa.gz) .
-ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.fa.gz.gzi) .
-ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.fa.gz.fai) .
-ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.dict) .
+ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.*) .
 
 # create symlinks to the GVCFs
 ln -s /pickett_sphinx/teaching/EPP622_2024/analyses/GVCFs/*.g.vcf .
