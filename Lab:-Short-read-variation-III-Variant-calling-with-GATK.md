@@ -140,7 +140,7 @@ Using GATK's [HaplotypeCaller](https://gatk.broadinstitute.org/hc/en-us/articles
 	-R solenopsis_invicta_genome.fa.gz \
 	-I <your_read_set>_sorted.RG.bam \
 	-O <your_read_set>_NC_052664.1.vcf \
-	-bamout <your_read_set>_sorted.RG.realigned.bam \
+	-bamout <your_read_set>_sorted_NC_052664.1.RG.realigned.bam \
 	-L NC_052664.1
 ```
 
@@ -151,7 +151,7 @@ Using GATK's [HaplotypeCaller](https://gatk.broadinstitute.org/hc/en-us/articles
 >
 > `-O` is where you want to write the output VCF. We appended a `_NC_052664.1` to the name so we can tell this is only for one chromosome.
 >
-> `-bamout` outputs the reads and pseudo-haplotypes that were realigned when calling variants. (We will take a look at this file in a little while)
+> `-bamout` outputs the reads and assembled pseudohaplotypes that were realigned when calling variants. Again, we put `NC_052664.1` in part of the name so we know it only contains data on the one chromosome. We will take a look at this file together in a little while.
 >
 > `-L` is the interval where you would like to call variants. We provided just a chromosome name, but we could have also supplied a specific region with the format `chrom:start-stop`, for example `NC_052664.1:1-5000.
 >
