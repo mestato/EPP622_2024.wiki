@@ -204,11 +204,16 @@ We'll also use the `-bamout` option to generate a BAM that contains the reads as
 
 The GVCF (Genomic Variant Call Format) is similar to the VCF, but it reports _every_ site. Try taking a look at the first few entries like we did with the VCF above. In the GVCF, there are also lines that don't describe variants but instead describe stretches of the genome and the quality of the base calls in the BAM. These are used later to compare different samples to each other without having to dive back in to every sample's BAM to check if it was reference type or had missing/low quality data at that site.
 
-The tradeoff with this approach it that we can't use the GVCF directly for analysis. For now, please copy your GVCF file into a shared folder so we can use them all to create a single VCF that contains the variants for all of the samples.
+The tradeoff with this approach it that we can't directly use the GVCF for analysis.
+
+For now, please copy your GVCF file into a shared folder so we can use them all to create a single VCF that contains the variants for all of the samples.
 
 ``` bash
 cp <your_read_set>.g.vcf /pickett_sphinx/teaching/EPP622_2024/analyses/GVCFs/
 ```
+
+> [!NOTE]
+> If you have a study that involves a _very_ large number of samples (hundreds to thousands), look into [GenomicsDBImport](https://gatk.broadinstitute.org/hc/en-us/articles/5358869876891-GenomicsDBImport), which can more efficiently store and handle samples compared to the rest of this workflow.
 
 ## Calling Variants with GVCFs and Multiple Samples
 
