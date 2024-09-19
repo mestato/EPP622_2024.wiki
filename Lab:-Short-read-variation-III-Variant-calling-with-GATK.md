@@ -317,6 +317,16 @@ For filtering variants, Broad Institute recommends using their variant quality s
 
 We'll use [GATK VariantFiltration](https://gatk.broadinstitute.org/hc/en-us/articles/5358873312539-VariantFiltration) to filter out sites that we think aren't real.
 
+Make a new folder and link your reference and combined VCF files from the last step.
+
+``` bash
+mkdir 6_filter
+cd 6_filter
+
+ln -s $(readlink -e ../5_gatk_combine/solenopsis_invicta_genome*) .
+ln -s $(readlink -e ../5_gatk_combine/solenopsis_combined.vcf*) .
+```
+
 #### Basic filters
 
 First, let's filter with a very basic set of parameters. We'll require that our sites are over 20.0 quality, and have more than 5x depth. We'll compare the results to another set of filters later.
@@ -428,6 +438,6 @@ The transfer will take a few minutes or so. Once it's done, extract your `igv_fi
 
 Now, navigate to the [Online IGV app](https://igv.org/app/).
 
-Click `Genome` and select `Local File...`. Navigate to your reference and index files (`.fa`,`.fa.fai`), _select both of them_ (e.g. by `ctrl`- or `shift`-clicking), and confirm the selection. You should see the _S. invicta_ chromosomes appear near the top of the page.
+Click `Genome` and select `Local File...`. Navigate to your reference and index files (`[...].fa`,`[...].fa.fai`), _select both of them_ (e.g. by `ctrl`- or `shift`-clicking), and confirm the selection. You should see the _S. invicta_ chromosome names from the reference appear near the top of the page.
 
 Next, click `Track` and select the rest of your files at the same time. You should see horizontal tracks appear underneath the chromosome names.
