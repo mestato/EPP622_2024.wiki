@@ -139,7 +139,7 @@ Using GATK's [HaplotypeCaller](https://gatk.broadinstitute.org/hc/en-us/articles
 	HaplotypeCaller \
 	-R solenopsis_invicta_genome.fa.gz \
 	-I <your_read_set>_sorted.RG.bam \
-	-O <your_read_set>.vcf \
+	-O <your_read_set>_NC_052664.1.vcf \
 	-bamout <your_read_set>_sorted.RG.realigned.bam \
 	-L NC_052664.1
 ```
@@ -147,20 +147,22 @@ Using GATK's [HaplotypeCaller](https://gatk.broadinstitute.org/hc/en-us/articles
 > [!NOTE]
 > `-R` is the reference file used to create the alignments.
 >
-> `-I` is the input BAM you want to call variants for.
+> `-I` is the input BAM you want to use when calling variants.
 >
-> `-O` is what file you want to write the output to.
+> `-O` is where you want to write the output VCF. We appended a `_NC_052664.1` to the name so we can tell this is only for one chromosome.
 >
 > `-bamout` outputs the reads and pseudo-haplotypes that were realigned when calling variants. (We will take a look at this file in a little while)
 >
-> `-L` is the interval where you would like to call variants.
+> `-L` is the interval where you would like to call variants. We provided just a chromosome name, but we could have also supplied a specific region with the format `chrom:start-stop`, for example `NC_052664.1:1-5000.
 >
 > If you do not provide an `-L` argument, `HaplotypeCaller` will call variants on the entire genome.
 
-If you use something like `less` to browse through the resulting VCF (Variant Call Format) file, you'll see a large amount of header information on the lines that start with `##`. That information is relevant to downstream tools, but isn't very interesting to us right now. Let's look at the first few lines after that header.
+If you use something like `less` to browse through the resulting VCF (Variant Call Format) file, you'll see a large amount of header information on the lines that start with `##`. That information is relevant to downstream tools and for diagnostics, but isn't very easy to read or interesting to us right now.
+
+Let's look at the first few lines after that header.
 
 ``` bash
-grep -v '^##' <your_read_set>.vcf | head -n 3
+grep -v '^##' <your_read_set>_.vcf | head -n 3
 ```
 
 You should see something like the following:
@@ -180,8 +182,6 @@ Especially if your study involves a large number of samples, those issues can be
 #### Genomic VCF
 
 Let's generate a GVCF file with `HaplotypeCaller` this time instead.
-
-We'll also use the `-bamout` option to generate a BAM that contains the reads as realigned by `HaplotypeCaller` while it was calculating variants, which we'll take a look at a little later.
 
 ``` bash
 /pickett_shared/software/gatk-4.2.6.1/gatk \
