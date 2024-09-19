@@ -369,3 +369,30 @@ This is an example of how to create a new VCF with only biallelic SNP sites that
 	--restrict-alleles-to BIALLELIC \
 	--exclude-filtered
 ```
+
+# Visualizing Variants with IGV
+
+We're going to look at some of the variants that `HaplotypeCaller` called using [Integrative Genome Viewer (IGV)](https://igv.org/).
+
+Online IGV doesn't support gzipped
+
+Use `scp` or your favorite method to copy the following files to your computer:
+
+- reference genome (.fa.gz)
+- reference bgzip index (.fa.gzi)
+- reference genome index (.fa.gz.fai)
+- <your_read_set>\_sorted.RG.bam
+- <your_read_set>\_sorted.RG.bam.bai
+- <your_read_set>\_sorted.RG.realigned.bam
+- <your_read_set>\_sorted.RG.realigned.bai
+- <your_read_set>.vcf
+
+Navigate to the [Online IGV app](https://igv.org/app/).
+
+Click `Genome` and select `Local File...`. Navigate to your reference and index files, _select all three of them_, and confirm. You should see the _S. invicta_ chromosomes appear near the top of the page.
+
+Next, click `Track` and load your VCF file.
+
+Click `Tracks` and load your `[...]_sorted.RG.bam` and `[...]_sorted.RG.bam.bai` at the same time. You should see a horizontal track appear underneath the chromosome names.
+
+Repeat the process for your realigned BAMs.
