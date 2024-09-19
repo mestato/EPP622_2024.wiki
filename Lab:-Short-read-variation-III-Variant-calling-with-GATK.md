@@ -173,6 +173,11 @@ NC_052664.1     54393   .       T       C       176.97  .       AC=2;AF=1.00;AN=
 NC_052664.1     59958   .       C       CACCG   526.02  .       AC=2;AF=1.00;AN=2;DP=12;ExcessHet=0.0000;FS=0.000;MLEAC=2;MLEAF=1.00;MQ=50.20;QD=25.36;SOR=5.136    GT:AD:DP:GQ:PL  1/1:0,12:12:36:540,36,0
 ```
 
+|#CHROM|POS|ID|REF|ALT|QUAL|FILTER|INFO|FORMAT|SRR6922447|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|NC_052664.1|54393|.|T|C|176.97|.|AC=2;AF=1.00;AN=2;DP=6;ExcessHet=0.0000;FS=0.000;MLEAC=2;MLEAF=1.00;MQ=27.00;QD=29.50;SOR=3.912|GT:AD:DP:GQ:PL|1/1:0,6:6:18:191,18,0|
+|NC_052664.1|59958|.|C|CACCG|526.02|.|AC=2;AF=1.00;AN=2;DP=12;ExcessHet=0.0000;FS=0.000;MLEAC=2;MLEAF=1.00;MQ=50.20;QD=25.36;SOR=5.136|GT:AD:DP:GQ:PL|1/1:0,12:12:36:540,36,0|
+
 Now, this is good information on a couple of loci in _this sample_, but if we want to compare several samples' variants, we would have to match up the sites where they all have variants. Furthermore, we could _only_ compare samples at sites where they _all_ had variants unless we went back to the original data and checked those same sites over again.
 
 We could run all of our samples at the same time and get a single VCF that describes the sites in all of the samples, but we wouldn't be able to add any more samples to that analysis afterwards, and if it were to fail midway (for example if the system crashed, or ran out of memory or storage), then we'd have to wait on an entire new run from scratch.
@@ -393,7 +398,13 @@ Use `scp` or your favorite method to copy the following files to your computer:
 - <your_read_set>\_sorted.RG.bam.bai
 - <your_read_set>\_sorted.RG.realigned.bam
 - <your_read_set>\_sorted.RG.realigned.bai
-- <your_read_set>.vcf
+- <your_read_set>_NC_052664.1.vcf
+
+I recommend putting them all into one archive so you can move them easily:
+
+``` bash
+tar -hcf igv_files.tar solenopsis_invicta_genome.* SRR6922447_sorted* SRR6922447_NC_052664.1.vcf
+```
 
 Navigate to the [Online IGV app](https://igv.org/app/).
 
