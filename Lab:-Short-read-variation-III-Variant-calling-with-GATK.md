@@ -93,7 +93,7 @@ In addition to GATK, we'll be using some tools from [Picard](https://broadinstit
 > [!NOTE]
 > _You do not need to run this particular step, these files are already in the reference folder_
 
-We use [samtools faidx](http://www.htslib.org/doc/samtools-faidx.html) and [CreateSequenceDictionary](https://gatk.broadinstitute.org/hc/en-us/articles/5358872471963-CreateSequenceDictionary-Picard) to make a an index (`.fai`) and sequence dictionary (`.dict`) for our reference.
+We use [samtools faidx](http://www.htslib.org/doc/samtools-faidx.html) and [CreateSequenceDictionary](https://gatk.broadinstitute.org/hc/en-us/articles/5358872471963-CreateSequenceDictionary-Picard) to make an index (`.fai`) and sequence dictionary (`.dict`) for our reference.
 
 ``` bash
 spack load samtools@1.15.1
