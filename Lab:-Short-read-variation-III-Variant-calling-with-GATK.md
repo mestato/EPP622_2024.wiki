@@ -1,6 +1,8 @@
 # Calling Variants on Illumina Data with GATK
 
-## Adding Read Groups
+## Before Calling Variants
+
+### Adding Read Groups
 
 We need to add read group (RG) information to perform our downstream analysis. We're going to add it to our alignment files now, but RGs can also be added at the alignment stage (if you're curious, see the [BWA manual](https://bio-bwa.sourceforge.net/bwa.shtml) and check out the `-R` option for `bwa mem`).
 
@@ -39,7 +41,7 @@ See You can read about the arguments for this tool [here](https://gatk.broadinst
 
 If you want to save space, you can delete your old sorted BAM file because your new `[...].RG.bam` is the file you'll work with from here on.
 
-## Samtools Index
+### Samtools Index
 
 Now that we've got a sorted BAM with read groups, we need to create an index with `samtools index`.
 
@@ -53,7 +55,7 @@ The resulting index file will be named something like `[...]_sorted.RG.bam.bai`.
 
 Other tools will often automatically look for this file in the same directory as the BAM when you run them. Typically, if a tool can't find this file, it will raise an error to tell you.
 
-### Example Samtools Index Loop
+#### Example Samtools Index Loop
 
 > [!NOTE]
 > Here's an example of what processing all of your samples with a for loop might look like. This isn't likely to be the best solution if you have a lot of data, but it would get the job done.
@@ -78,7 +80,7 @@ for BAM in *_sorted.bam; do
 done
 ```
 
-## GATK
+## Calling Variants with GATK
 
 [GATK Homepage](https://gatk.broadinstitute.org)
 
