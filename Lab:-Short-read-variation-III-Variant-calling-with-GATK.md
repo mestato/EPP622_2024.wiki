@@ -162,7 +162,7 @@ If you use something like `less` to browse through the resulting VCF (Variant Ca
 Let's look at the first few lines after that header.
 
 ``` bash
-grep -v '^##' <your_read_set>_.vcf | head -n 3
+grep -v '^##' <your_read_set>_NC_052664.1.vcf | head -n 3
 ```
 
 You should see something like the following:
