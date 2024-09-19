@@ -22,7 +22,7 @@ ssh username@sphinx.ag.utk.edu
 8 | Thursday | September 12 | Short Read Variation II | In person and recorded.
 9 | Tuesday | September 17 | Short Read Variation III | In person and recorded.
 10 | Thursday | September 19 | Short Read Variation IV | In person and recorded.
-11 | Tuesday | September 24 | KMers | In person and recorded.
+11 | Tuesday | September 24 | Short Read Variation V | In person and recorded.
 12 | Thursday | September 26 | No new material. | Optional work on Test 2 in class.
   | Tuesday | October 1 | No new material. | Optional work on Test 2 in class.
 13 | Thursday | October 3 | ISAAC | In person and recorded. TEST 2 Due at midnight.
@@ -31,7 +31,7 @@ ssh username@sphinx.ag.utk.edu
 16 | Tuesday | October 15 | Long Reads I | In person and recorded.
 17 | Thursday | October 17 | Long Reads II | In person and recorded. Project proposal due at midnight.
 18 | Tuesday | October 22 | Long Reads III | In person and recorded.
-19 | Thursday | October 24 | DMPs | In person and recorded.
+19 | Thursday | October 24 | Long Reads IV | In person and recorded.
 20 | Tuesday | October 29 | No new material. | Optional work on Test 3 in class.
 21 | Thursday | October 31 | No new material. | Optional work on Test 3 in class.
 22 | Tuesday | November 5 | No Class | Election Day
