@@ -8,7 +8,7 @@ We need to add read group (RG) information to perform our downstream analysis. W
 
 Read group data is metadata that gives more context to the alignments for downstream tools so they can do things like distinguish samples and detect errors.
 
-We're going to use [AddOrReplaceReadGroups](https://gatk.broadinstitute.org/hc/en-us/articles/5358911906459-AddOrReplaceReadGroups-Picard) via GATK, but it's a program that's part of [Picard Tools](https://broadinstitute.github.io/picard/), which is bundled with GATK.
+We're going to use [AddOrReplaceReadGroups](https://gatk.broadinstitute.org/hc/en-us/articles/5358911906459-AddOrReplaceReadGroups-Picard) via GATK, but it's a program that's part of [Picard Tools](https://broadinstitute.github.io/picard/) that's has been bundled with GATK.
 
 Navigate to your `3_bwa` folder where you have your sorted BAM data.
 
