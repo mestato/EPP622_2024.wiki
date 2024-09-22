@@ -300,7 +300,7 @@ Now we'll calculate the genotypes from the combined GVCF file using [GATK Genoty
 	-O solenopsis_combined.vcf.gz
 ```
 
-Let's use `bcftools` to see how many SNPs we got.
+Let's use `bcftools` to see how many SNPs we got. Use `bcftools stats` to create a summary of the VCF, then view it with something like `less`. Look for a line that says "number of SNPs:"
 
 ``` bash
 spack load bcftools
@@ -310,13 +310,13 @@ bcftools stats solenopsis_combined.vcf.gz > solenopsis_combined.vcf.stats.txt
 less solenopsis_combined.vcf.stats.txt
 ```
 
-Not bad, however, this VCF probably contains a lot of sites that may not be real, so we need to filter them to select the sites that are more likely to be real to the best of our ability.
+Now we have a whole load of SNPs, however, this VCF probably contains a lot of variants that may not be real, so we need to filter the variants so we know which sites are more likely to be real.
 
 For filtering variants, Broad Institute recommends using their variant quality score recalibration (VQSR) technique when possible. However, that would require a large set of high-quality previously known variants, which we don't have. The next best thing is "hard filtering" our data.
 
 ### Hard Filtering
 
-We'll use [GATK VariantFiltration](https://gatk.broadinstitute.org/hc/en-us/articles/5358873312539-VariantFiltration) to filter out sites that we think aren't real.
+We'll use [GATK VariantFiltration](https://gatk.broadinstitute.org/hc/en-us/articles/5358873312539-VariantFiltration) to mark sites that we think aren't real.
 
 Make a new folder and link your reference and combined VCF files from the last step.
 
@@ -378,24 +378,7 @@ bcftools stats -f "PASS,." solenopsis_combined.GATKfilters.vcf > solenopsis_comb
 grep 'number of SNPs:' *stats.txt
 ```
 
-You can see that with the filters from Broad Institute we kept many more SNPs than with our simple filter, and we can be relatively confident that most of them are high enough quality for meaningful further analysis.
-
-### Selecting Sites
-
-While some tools automatically detect and skip sites that have anything other than `.` or `PASS` in the filter column of the VCF, not every tool does. We can use GATK's [SelectVariants](https://gatk.broadinstitute.org/hc/en-us/articles/5358856605339-SelectVariants) to extract a subset of data from our VCF if we want to focus on a particular kind of variant, subset of samples, region, or passing sites.
-
-This is an example of how to create a new VCF with only biallelic SNP sites that passed all filters.
-
-``` bash
-/pickett_shared/software/gatk-4.2.6.1/gatk \
-	SelectVariants \
-	-R solenopsis_invicta_genome.fa.gz \
-	-V solenopsis_combined.vcf.gz \
-	-O s_inv_only_passing_snps.vcf.gz \
-	--select-type-to-include SNP \
-	--restrict-alleles-to BIALLELIC \
-	--exclude-filtered
-```
+You can see that with the filters from Broad Institute we kept many more SNPs than with our simple filter, and we can be relatively confident that most of them are high enough quality for meaningful analysis.
 
 # Visualizing Variants with IGV
 
