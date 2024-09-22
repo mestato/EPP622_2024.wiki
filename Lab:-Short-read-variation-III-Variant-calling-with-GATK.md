@@ -27,7 +27,8 @@ Navigate to your `3_bwa` folder where you have your sorted BAM data.
 > `--INPUT` is your sorted BAM file
 >
 > `--OUTPUT` is the name of your new file that will have RG data
-> `--RGSM` is the name of the sample the input belongs to 
+>
+> `--RGSM` is the name of the sample the input belongs to
 >
 > `--RGLB` is the name of the library this sample belongs to.
 >
