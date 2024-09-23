@@ -11,6 +11,10 @@ Isaac info:
 * Project: ISAAC-UTK0318
 * qos=class
 * partition=condo-epp622
+```
+ssh youruserid@login.isaac.tennessee.edu
+cd /lustre/isaac/proj/UTK0318
+```
 
 ## Quick Schedule
 
