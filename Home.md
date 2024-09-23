@@ -7,6 +7,10 @@ Welcome to EPP622, Fall 2024!
 ```
 ssh username@sphinx.ag.utk.edu
 ```
+Isaac info:
+* Project: ISAAC-UTK0318
+* qos=class
+* partition=condo-epp622
 
 ## Quick Schedule
 
