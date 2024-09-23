@@ -103,3 +103,6 @@ cd /lustre/isaac/proj/UTK0318
 * In person and recorded
 * [Slides on Data Management](https://docs.google.com/presentation/d/1txiz0w5861DrN_Bfo2wwnN-GYKZIzgGix2e-N-pHOVw/edit#slide=id.g14929233511_0_148)
 * [Slides on GBS and vcf file format](https://docs.google.com/presentation/d/1wBxHWb1JSrjGwiv7ZoSkf_Ctxk-rnvCO9XS6U_RjEyQ/edit#slide=id.g156938ca582_0_1438)
+* Github Markdown Resources
+    * How to use Github Wiki - [Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=8f91253f-5e66-469c-8e27-b1f4014fa9cf)
+    * [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
