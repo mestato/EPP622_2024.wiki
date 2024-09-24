@@ -293,7 +293,6 @@ Now we'll calculate the genotypes from the combined GVCF file using [GATK Genoty
 
 ``` bash
 /pickett_shared/software/gatk-4.2.6.1/gatk \
-	--java-options "-Xmx10g" \
 	GenotypeGVCFs \
 	-R solenopsis_invicta_genome.fa.gz  \
 	-V solenopsis_combined.g.vcf.gz \
