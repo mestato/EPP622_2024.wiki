@@ -255,7 +255,7 @@ for f in *.g.vcf; do
 	echo "--variant $f \\"
 done
 
-echo "-O solenopsis_combined.g.vcf.gz"
+echo "-O solenopsis_combined.g.vcf"
 ```
 
 If you create that script and run it, you will get an output like this:
@@ -265,7 +265,7 @@ If you create that script and run it, you will get an output like this:
 --variant <sample1>.g.vcf \
 --variant <sample2>.g.vcf \
 --variant <sampleEtc>.g.vcf \
--O solenopsis_combined.g.vcf.gz
+-O solenopsis_combined.g.vcf
 ```
 
 Every line with `--variant` lists one of the GVCF files. If you that text into a script and run it, then `CombineGVCFs` will run with all of your samples.
@@ -282,7 +282,7 @@ ls *.g.vcf > sample.list
 	CombineGVCFs \
 	-R solenopsis_invicta_genome.fa.gz \
 	--variant sample.list \
-	-O solenopsis_combined.g.vcf.gz
+	-O solenopsis_combined.g.vcf
 ```
 
 Choose one of the above methods, and run it to generate your combined GVCF.
@@ -295,8 +295,8 @@ Now we'll calculate the genotypes from the combined GVCF file using [GATK Genoty
 /pickett_shared/software/gatk-4.2.6.1/gatk \
 	GenotypeGVCFs \
 	-R solenopsis_invicta_genome.fa.gz  \
-	-V solenopsis_combined.g.vcf.gz \
-	-O solenopsis_combined.vcf.gz
+	-V solenopsis_combined.g.vcf \
+	-O solenopsis_combined.vcf
 ```
 
 Let's use `bcftools` to see how many SNPs we got. Use `bcftools stats` to create a summary of the VCF, then view it with something like `less`. Look for a line that says "number of SNPs:"
@@ -304,7 +304,7 @@ Let's use `bcftools` to see how many SNPs we got. Use `bcftools stats` to create
 ``` bash
 spack load bcftools
 
-bcftools stats solenopsis_combined.vcf.gz > solenopsis_combined.vcf.stats.txt
+bcftools stats solenopsis_combined.vcf > solenopsis_combined.vcf.stats.txt
 
 less solenopsis_combined.vcf.stats.txt
 ```
@@ -324,7 +324,7 @@ mkdir 6_filter
 cd 6_filter
 
 ln -s $(readlink -e ../5_gatk_combine/solenopsis_invicta_genome*) .
-ln -s $(readlink -e ../5_gatk_combine/solenopsis_combined.vcf*) .
+ln -s $(readlink -e ../5_gatk_combine/solenopsis_combined.vcf) .
 ```
 
 #### Basic filters
@@ -335,7 +335,7 @@ First, let's filter with a very basic set of parameters. We'll require that our 
 /pickett_shared/software/gatk-4.2.6.1/gatk \
 	VariantFiltration \
 	-R solenopsis_invicta_genome.fa.gz  \
-	-V solenopsis_combined.vcf.gz \
+	-V solenopsis_combined.vcf \
 	-O solenopsis_combined.Basicfilters.vcf \
 	--filter-name "basic_filter" --filter-expression "QUAL > 20.0 && DP > 5"
 ```
@@ -350,7 +350,7 @@ Additionally, they recommend to that we filter the SNPs and INDELs separately, b
 /pickett_shared/software/gatk-4.2.6.1/gatk \
 	VariantFiltration \
 	-R solenopsis_invicta_genome.fa.gz  \
-	-V solenopsis_combined.vcf.gz \
+	-V solenopsis_combined.vcf \
 	-O solenopsis_combined.GATKfilters.vcf \
 	--filter-name "QD_filter" --filter-expression "QD < 2.0" \
 	--filter-name "FS_filter" --filter-expression "FS > 60.0" \
