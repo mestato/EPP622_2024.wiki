@@ -53,27 +53,59 @@ ANN=T|upstream_gene_variant|MODIFIER|LOC105203981|LOC105203981|transcript|XM_011
 
 The kinds of annotations that SnpEff can label are detailed [here](https://pcingola.github.io/SnpEff/snpeff/inputoutput/#variant-annotaiton-details).
 
-# Selecting Sites with SnpSift
+# Selecting Sites with SnpSift filter
 
-We have a VCF that describes variant sites, potential effects, and genotypes for a whole cohort of samples all in one file.
+So far, we have a VCF that describes variant sites, potential effects, and genotypes for a whole cohort of samples all in one file.
 
-However, in order to more easily work with certain kinds of variants, or only passing sites, or another subset of our VCF data, we can use [SnpSift](https://pcingola.github.io/SnpEff/snpsift/introduction/).
+However, if we want to more easily work with certain kinds of variants, or only passing sites, or another subset of our VCF data, we should use [SnpSift](https://pcingola.github.io/SnpEff/snpsift/introduction/).
 
 In particular, we're going to select sites that meet the following criteria:
 - Variant site passed previous filter criteria
-- Variant has a `MODERATE` or `HIGH` potential effect
-- _All_ samples had depth greater than 10x
+- Variant site has a Moderate or High potential effect
+
+To select the desired sites, we have to write expressions in a sort of scripting language that SnpSift expects.
+
+## Selecting Passing Sites
+
+To select only passing sites, we will use the expression `"(( na FILTER ) \| (FILTER = 'PASS'))"`.
+
+In plain language, the whole expression means, "sites with a FILTER column that is empty (`( na FILTER)`), OR (`|`) sites with a FILTER column that has only the word PASS (`(FILTER = 'PASS')`)."
+
+That expression is actually two smaller expressions that are compared to each other with a logical OR comparison, so if one of them is true for a given site, that site should be selected.
+
+## Selecting Moderate and High Effect Sites
+
+To select sites with potentially moderate or high effects, we will use the expression `"((ANN[*].IMPACT has 'MODERATE') \| (ANN[*].IMPACT has 'HIGH'))"`.
+
+This expression is made up of two smaller expressions just like the last one.
+
+`(ANN[*].IMPACT has 'MODERATE')` means "sites with any annotations that contain the word 'MODERATE' in the IMPACT subfield."
+
+`(ANN[*].IMPACT has 'HIGH')` means "sites with any annotations that contain the word 'HIGH' in the IMPACT subfield."
+
+These two expressions are compared with a logical OR (`|`), so if either one is true for a given site, that site will be selected.
+
+## Selecting Both Passing and Moderate/High Effect Sites
+
+We can combine the above expressions with a logical AND (`&`) to say that a given site must pass both filters to be selected.
+
+`(( na FILTER ) \| (FILTER = 'PASS')) & ((ANN[*].IMPACT has 'MODERATE') \| (ANN[*].IMPACT has 'HIGH'))`.
+
+This expression reads as "sites that have either nothing or 'PASS' in their FILTER column, and also have either 'MODERATE' or 'HIGH' in any of their annotations' IMPACT sub-fields."
+
+We need to be careful about how we use parentheses in our expressions, because without grouping the expressions correctly, we might not select exactly the sites we wanted. Notice that the above expression is written with parentheses around each small expression, each group of expressions, and then the whole expression.
+
+## Running SnpSift filter
+
+Here's an example of how to run SnpSift filter with the above expressions.
 
 ``` bash
 spack load openjdk@11.0.8_10
 
-PASS="( na FILTER ) | (FILTER = 'PASS')"
+PASS="(( na FILTER ) | (FILTER = 'PASS'))"
 MOD_OR_HIGH="((ANN[*].IMPACT has 'MODERATE') | (ANN[*].IMPACT has 'HIGH'))"
-DP10X="(GEN[*].DP >= 10)"
 
-SIFT_EXPR="$PASS & $MOD_OR_HIGH & $DP10X"
+SIFT_EXPR="$PASS & $MOD_OR_HIGH"
 
 cat solenopsis_combined.GATKfilters.refseq_chrs.ANN.vcf | java -Xmx4G -jar /pickett_shared/software/snpEff/SnpSift.jar filter "$SIFT_EXPR" > pass_mod_high_10x.vcf
 ```
-
-
