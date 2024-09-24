@@ -324,7 +324,7 @@ mkdir 6_filter
 cd 6_filter
 
 ln -s $(readlink -e ../5_gatk_combine/solenopsis_invicta_genome*) .
-ln -s $(readlink -e ../5_gatk_combine/solenopsis_combined.vcf) .
+ln -s $(readlink -e ../5_gatk_combine/solenopsis_combined.vcf*) . # this will link your combined VCF and the matching stats file
 ```
 
 #### Basic filters
@@ -368,7 +368,7 @@ Additionally, they recommend to that we filter the SNPs and INDELs separately, b
 ``` bash
 spack load bcftools
 
-bcftools stats -f "PASS,." solenopsis_combined.vcf.gz > solenopsis_combined.vcf.stats.txt
+bcftools stats -f "PASS,." ../5_gatk_combine/solenopsis_combined.vcf > solenopsis_combined.vcf.stats.txt
 
 bcftools stats -f "PASS,." solenopsis_combined.Basicfilters.vcf > solenopsis_combined.Basicfilters.vcf.stats.txt
 
