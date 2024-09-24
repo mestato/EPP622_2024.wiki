@@ -106,3 +106,4 @@ cd /lustre/isaac/proj/UTK0318
 * Github Markdown Resources for Test #2
     * How to use Github Wiki - [Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=8f91253f-5e66-469c-8e27-b1f4014fa9cf)
     * [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
+* [Class Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=3d33f66f-6a92-4f3d-a1f1-b1f5014a47c7)
