@@ -107,3 +107,4 @@ cd /lustre/isaac/proj/UTK0318
     * How to use Github Wiki - [Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=8f91253f-5e66-469c-8e27-b1f4014fa9cf)
     * [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 * [Class Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=3d33f66f-6a92-4f3d-a1f1-b1f5014a47c7)
+* The above recording has poor sound quality for the lab. Please try to work thorugh the wiki directly or consider going through the similar (but not identical!) [lab recording from 2022](https://utk.instructuremedia.com/embed/2e64925e-df99-44ca-b5c4-79a389be2d8a)
