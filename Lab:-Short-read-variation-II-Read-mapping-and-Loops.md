@@ -43,7 +43,7 @@ Now, we are almost ready! Load `bwa` and `samtools` using `spack`. The output of
 
 ```bash
 spack load bwa
-spack load samtools@1.9%gcc@8.4.1
+spack load samtools@1.15.1
 
 bwa mem -t 3 \
 solenopsis_genome_index/solenopsis_invicta_genome.fa.gz \
@@ -145,7 +145,7 @@ Now, let's modify and combine this new code with our old `bwa` code. Also, you c
 
 ```bash
 spack load bwa
-spack load samtools@1.9%gcc@8.4.1
+spack load samtools@1.15.1
 
 for file in *.fastq
 do
