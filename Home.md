@@ -111,3 +111,6 @@ cd /lustre/isaac/proj/UTK0318
 
 ### Class 12. Thursday September 26 - Going over students' questions regarding test 2
 * [Class recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=11d27a2c-4e74-4f8c-b45b-b1f7014ddae3)
+
+### Class 13. Tuesday October 1 - Help Session for Test #2 (Run through of IGV and various discussions)
+* [Class Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=5dc360bf-0941-4b03-9247-b1fc0148bffb)
