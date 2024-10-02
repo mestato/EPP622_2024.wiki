@@ -117,4 +117,4 @@ cd /lustre/isaac/proj/UTK0318
 
 ### Class 14. Thursday October 3 - Introduction to ISAAC-NG
 * [Lab: ISAAC‐NG Intro](https://github.com/mestato/EPP622_2024/wiki/Lab:-ISAAC%E2%80%90NG-Intro)
-* [Class Recording]
+* [Class Recording]()
