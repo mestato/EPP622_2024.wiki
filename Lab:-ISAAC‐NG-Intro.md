@@ -55,12 +55,12 @@ You can load the software into your environment then run the job and it will inh
 
 Lets just get a quick test command going
 ```
-echo Worked! > output.txt
+echo Worked! > results/output.txt
 ```
 
 Delete output.txt and lets try to run that through the scheduler.
 ```
-sbatch -n 1 -N 1 -A ISAAC-UTK0318 -p condo-epp622 -q condo -t 00:01:00 --wrap="echo Worked! > sbatch_output.txt"
+sbatch -n 1 -N 1 -A ISAAC-UTK0318 -p condo-epp622 -q condo -t 00:01:00 --wrap="echo Worked! > results/sbatch_output.txt"
 ```
 The flags tell the job scheduler all about your job, including what kind of resources it needs. This can be tricky - you need to know how many threads and how much RAM your job will take, so that you request a sufficient amount. 
 
@@ -69,12 +69,10 @@ To see where your job is in the queue
 squeue -u <yourusername>
 ```
 
-Did it work? Do you see output.txt? What is the slurm file that got created?
+Did it work? Do you see `results/sbatch_output.txt`? What is the slurm file that got created?
 
-Now let's try a real command. Increase time to 10min and lets try to run bwa mem through the scheduler.
-```
-sbatch -n 1 -N 1 -A ISAAC-UTK0318 -p condo-epp622 -q condo -t 00:10:00 --wrap="bwa mem -o SRR6922311.sam /lustre/isaac/proj/UTK0032/data/solenopsis/UNIL_Sinv_3.0.Chr.fasta /lustre/isaac/proj/UTK0032/data/solenopsis/SRR6922311_1.fastq"
-```
+Now let's try a real command. Increase time to 10min and let's try to run bwa mem through the scheduler with an `sbatch` script.
+
 
 ### Simple example - single command in an sbatch script
 Its more typical and more readable to create a submission script
