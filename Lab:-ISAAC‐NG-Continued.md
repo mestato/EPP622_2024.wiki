@@ -10,7 +10,7 @@
 Remove the slurm and sam files.
 
 Task arrays are great but the scheduler assumes all data can be referred to by a convenient range of numbers, in this case 1 to 4. Let see how this works. In array-example.qsh, put
-```
+```bash
 #!/bin/bash
 #SBATCH -J bwa
 #SBATCH --nodes=1
@@ -27,7 +27,7 @@ echo "${SLURM_ARRAY_TASK_ID}" > ${SLURM_ARRAY_TASK_ID}.txt
 Note we need ntasks=4 because we have 4 tasks. 
 
 Submit the script
-```
+```bash
 sbatch array-example.qsh
 ```
 
@@ -36,7 +36,7 @@ New files are created, showing the array of 4 jobs. And new slurm output file na
 But our files aren't named 1-4. We can make aliases OR we can use some more clever sed. 
 
 Start by putting those names in a file:
-```
+```bash
 ls *fastq > filenames.txt
 ```
 
@@ -45,7 +45,7 @@ You can check it worked with nano or cat.
 Now tweaking the submission script. First, we'll use sed to take the number provided from ${SLURM_ARRAY_TASK_ID} and pull out the corresponding line number in filenames.txt. Next, we'll use sed again to create the output filename (using a regex and the input filename)
 In array-bwa.qsh, put
 
-```
+```bash
 #!/bin/bash
 #SBATCH -J bwa
 #SBATCH --nodes=1
