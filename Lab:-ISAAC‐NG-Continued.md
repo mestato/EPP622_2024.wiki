@@ -1,3 +1,9 @@
+## TO ADD:
+- [ ] sinfo
+- [ ] cancelling jobs
+- [ ] email and error logs
+
+
 ### Multiple jobs - array script
 Remove the slurm and sam files.
 
@@ -22,6 +28,7 @@ Submit the script
 ```
 sbatch array-example.qsh
 ```
+
 New files are created, showing the array of 4 jobs. And new slurm output file names.
 
 But our files aren't named 1-4. We can make aliases OR we can use some more clever sed. 
@@ -30,6 +37,7 @@ Start by putting those names in a file:
 ```
 ls *fastq > filenames.txt
 ```
+
 You can check it worked with nano or cat.
 
 Now tweaking the submission script. First, we'll use sed to take the number provided from ${SLURM_ARRAY_TASK_ID} and pull out the corresponding line number in filenames.txt. Next, we'll use sed again to create the output filename (using a regex and the input filename)
