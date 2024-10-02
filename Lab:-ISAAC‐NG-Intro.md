@@ -108,14 +108,27 @@ You can again track progress with `squeue` and look at the output files.
 ### Multiple jobs - single sbatch command inside a for loop
 We learned about for loops in class, and we can use them here too.  
 
-Let's build a for loop in an sbatch script:
+Let's build a for loop in an sbatch script called loop-bwa.qsh:
 ```
+#!/bin/bash
+#SBATCH -J bwa_loop
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p condo-epp622
+#SBATCH -q condo
+#SBATCH -t 00:30:00
+
+module load bwa
+
 for FILE in /lustre/isaac/proj/UTK0318/raw_data/GBS_reads/*fastq
 do
-echo ${FILE}
-sbatch -n 1 -N 1 -A ISAAC-UTK0318 -p condo-epp622 -q condo -t 00:03:00 --wrap="bwa mem -o ${FILE}.sam /lustre/isaac/proj/UTK0032/data/solenopsis/UNIL_Sinv_3.0.Chr.fasta ${FILE}"
-sleep 1 # pause to be kind to the scheduler
+BASE=$( basename $FILE )
+    bwa mem \
+        -o results/${BASE%%.fastq}.sam \
+        /lustre/isaac/proj/UTK0318/reference/solenopsis_invicta_genome_chr_3.fna \
+        ${FILE}
 done
 ```
 
-In this case, **a for loop won't work if you want the jobs to run in parallel**. If you put all the jobs in the background, the main script will complete, the scheduler will think you are done, and then your jobs will be killed before finishing. Instead, we are going to use an array.
+In this case, **a for loop won't work if you want the jobs to run in parallel**. If you put all the jobs in the background, the main script will complete, the scheduler will think you are done, and then your jobs will be killed before finishing. Instead, we are going to use a task array (next class).
