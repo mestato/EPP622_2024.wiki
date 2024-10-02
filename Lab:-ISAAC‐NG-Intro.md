@@ -19,29 +19,29 @@ Notes
 
 
 Log into Isaac Next Gen. After your password, it will send you a Duo push.
-```
+```bash
 ssh <yourusername>@login.isaac.utk.edu
 ```
 
 The software system is just like spack, only the command is "module". (Its actually spack but the command module is what is used in the documentation). Lets see what is available.
-```
+```bash
 module avail
 ```
 
 BWA is something we have used before, let's see if its installed
-```
+```bash
 module avail bwa
 module load bwa
 bwa
 ```
 
 Go to the project directory
-```
-/lustre/isaac/proj/UTK0318/
+```bash
+cd /lustre/isaac/proj/UTK0318/
 ```
 
 You will see a directory set up for our practice. cd into it and create a directory for your lab
-```
+```bash
 cd analysis
 mkdir <yourusername>
 cd <yourusername>
@@ -54,18 +54,18 @@ I've already downloaded our old solenopsis data, the genome, and indexed the gen
 You can load the software into your environment then run the job and it will inherit your environment (i.e. the software will still be loaded)
 
 Lets just get a quick test command going
-```
+```bash
 echo Worked! > results/output.txt
 ```
 
 Delete output.txt and lets try to run that through the scheduler.
-```
+```bash
 sbatch -n 1 -N 1 -A ISAAC-UTK0318 -p condo-epp622 -q condo -t 00:01:00 --wrap="echo Worked! > results/sbatch_output.txt"
 ```
 The flags tell the job scheduler all about your job, including what kind of resources it needs. This can be tricky - you need to know how many threads and how much RAM your job will take, so that you request a sufficient amount. 
 
 To see where your job is in the queue
-```
+```bash
 squeue -u <yourusername>
 ```
 
@@ -78,7 +78,7 @@ Now let's try a real command. Increase time to 10min and let's try to run bwa me
 Its more typical and more readable to create a submission script
 
 In simple-bwa.qsh, put
-```
+```bash
 #!/bin/bash
 #SBATCH -J bwa
 #SBATCH --nodes=1
@@ -99,7 +99,7 @@ bwa mem \
 The directives at the top tell the job scheduler all about your job, just like the flags did. bwa mem by default only needs one thread, so we'll keep that.  
 
 Submit the script
-```
+```bash
 sbatch simple-bwa.qsh
 ```
 
@@ -109,7 +109,7 @@ You can again track progress with `squeue` and look at the output files.
 We learned about for loops in class, and we can use them here too.  
 
 Let's build a for loop in an sbatch script called loop-bwa.qsh:
-```
+```bash
 #!/bin/bash
 #SBATCH -J bwa_loop
 #SBATCH --nodes=1
