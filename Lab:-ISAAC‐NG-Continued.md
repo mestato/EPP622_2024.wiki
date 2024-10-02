@@ -3,6 +3,7 @@
 - [ ] cancelling jobs
 - [ ] email and error logs
 - [ ] transferring data with dtn[12]
+- [ ] tour of home/scratch/projects
 
 
 ### Multiple jobs - array script
