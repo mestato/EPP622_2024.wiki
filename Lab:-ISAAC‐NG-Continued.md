@@ -2,6 +2,7 @@
 - [ ] sinfo
 - [ ] cancelling jobs
 - [ ] email and error logs
+- [ ] transferring data with dtn[12]
 
 
 ### Multiple jobs - array script
