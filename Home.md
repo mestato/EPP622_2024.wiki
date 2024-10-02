@@ -116,5 +116,6 @@ cd /lustre/isaac/proj/UTK0318
 * [Class Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=5dc360bf-0941-4b03-9247-b1fc0148bffb)
 
 ### Class 14. Thursday October 3 - Introduction to ISAAC-NG
+* In person and recorded. TEST 2 Due at midnight.
 * [Lab: ISAAC‐NG Intro](https://github.com/mestato/EPP622_2024/wiki/Lab:-ISAAC%E2%80%90NG-Intro)
 * [Class Recording]()
