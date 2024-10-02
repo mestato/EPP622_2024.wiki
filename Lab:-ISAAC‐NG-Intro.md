@@ -58,7 +58,7 @@ Lets just get a quick test command going
 echo Worked! > results/output.txt
 ```
 
-Delete output.txt and lets try to run that through the scheduler.
+Lets try to run that through the scheduler.
 ```bash
 sbatch -n 1 -N 1 -A ISAAC-UTK0318 -p condo-epp622 -q condo -t 00:01:00 --wrap="echo Worked! > results/sbatch_output.txt"
 ```
