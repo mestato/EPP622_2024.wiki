@@ -45,6 +45,7 @@ You will see a directory set up for our practice. cd into it and create a direct
 cd analysis
 mkdir <yourusername>
 cd <yourusername>
+mkdir results
 ```
 
 I've already downloaded our old solenopsis data, the genome, and indexed the genome with bwa. 
