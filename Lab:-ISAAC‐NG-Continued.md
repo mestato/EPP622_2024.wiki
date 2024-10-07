@@ -1,6 +1,10 @@
 ## TO ADD:
-- [ ] sinfo
+- [ ] salloc / srun for interactive session
 - [ ] cancelling jobs
+- [ ] common useful commands
+  - [ ] showpartitions
+  - [ ] sinfo
+  - [ ] squeue
 - [ ] email and error logs
 - [ ] transferring data with dtn[12]
 - [ ] tour of home/scratch/projects
