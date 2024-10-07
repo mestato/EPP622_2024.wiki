@@ -7,8 +7,12 @@
   - [ ] squeue
 - [ ] email and error logs
 - [ ] transferring data with dtn[12]
-- [ ] tour of home/scratch/projects
-
+- [ ] tour of resources
+  - [ ] home/scratch/projects
+  - [ ] Open OnDemand RStudio
+  - [ ] Open OnDemand Jupyter
+  - [ ] Open OnDemand shell
+  - [ ] Globus
 
 ### Multiple jobs - array script
 Remove the slurm and sam files.
