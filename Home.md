@@ -120,3 +120,7 @@ cd /lustre/isaac/proj/UTK0318
 * [Lab: ISAAC‐NG Intro](https://github.com/mestato/EPP622_2024/wiki/Lab:-ISAAC%E2%80%90NG-Intro)
 * [Slides](https://drive.google.com/file/d/1CCXVjL6Eg7AtffZRVcjQGoebFOvOAMax/view?usp=sharing)
 * [Class Recording](https://utk.instructuremedia.com/embed/bfc078fa-a804-4cdc-b29b-e606c6f93142)
+
+### Class 15. Thursday October 10 - Introduction to ISAAC-NG
+* In person and recorded.
+* [Lab: ISAAC‐NG Intro](https://github.com/mestato/EPP622_2024/wiki/Lab:-ISAAC%E2%80%90NG-Continued)
