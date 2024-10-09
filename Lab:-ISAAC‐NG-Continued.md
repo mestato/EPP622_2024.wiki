@@ -73,7 +73,14 @@ ls /lustre/isaac/proj/UTK0318/raw_data/GBS_reads/*fastq > filenames.txt
 
 You can check it worked with nano or cat.
 
-Now tweaking the submission script. First, we'll use sed to take the number provided from ${SLURM_ARRAY_TASK_ID} and pull out the corresponding line number in filenames.txt. Next, we'll use sed again to create the output filename (using a regex and the input filename)
+Now tweaking the submission script. First, we'll use sed to take the number provided from ${SLURM_ARRAY_TASK_ID} and pull out the corresponding line number in filenames.txt.
+
+Try it out quick and see how it behaves:
+```bash
+sed -n -e "2 p" filenames.txt
+```
+
+Next, we'll use sed again to create the output filename (using a regex and the input filename).
 In array-bwa.qsh, put
 
 ```bash
