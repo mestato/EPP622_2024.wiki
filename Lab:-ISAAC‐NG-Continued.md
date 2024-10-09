@@ -93,7 +93,7 @@ outfile=$(echo $infile | sed 's/_1.fastq/.sam/')
 
 bwa mem \
 -o ${outfile} \
-/lustre/isaac/proj/UTK0032/data/solenopsis/UNIL_Sinv_3.0.Chr.fasta \
+/lustre/isaac/proj/UTK0318/reference/solenopsis_invicta_genome_chr_3.fna \
 ${infile}
 ```
 
