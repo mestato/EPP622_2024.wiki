@@ -11,7 +11,7 @@ cd /lustre/isaac/proj/UTK0318/analysis/<your directory>
 #!/bin/bash
 #SBATCH -J bwa
 #SBATCH --nodes=1
-#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=4
 #SBATCH -A ISAAC-UTK0318
 #SBATCH -p condo-epp622
 #SBATCH -q condo
@@ -32,7 +32,7 @@ What is SLURM_ARRAY_TASK_ID in this script and what is it doing?
 
 </details>
 
-Note we need ntasks=4 because we have 4 tasks. 
+Note we are using --cpus-per-task=4, we'll investigate later if these cpus are split amongst the tasks or if each task receives 4 cpus. 
 
 Submit the script
 ```bash
@@ -71,7 +71,7 @@ In array-bwa.qsh, put
 #!/bin/bash
 #SBATCH -J bwa
 #SBATCH --nodes=1
-#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=4
 #SBATCH -A ISAAC-UTK0318
 #SBATCH -p condo-epp622
 #SBATCH -q condo
@@ -92,7 +92,7 @@ bwa mem \
 ${infile}
 ```
 
-This will request 4 simultaneous jobs of bwa mem, each with ntasks=4.
+This will request 4 simultaneous jobs of bwa mem, each with --cpus-per-task=4.
 
 Submit and see if it worked. 
 
@@ -138,7 +138,7 @@ samtools view -S -b <input.sam> > <output.bam>
 If you want a simple, interactive session, the following `salloc` slurm command will request a node for you:
 
 ```bash
-salloc --account ISAAC-UTK0318 --partition=condo-epp622 --qos=condo --nodes=1 --ntasks=2 --mem=8G --time=0-03:00:00
+salloc --account ISAAC-UTK0318 --partition=condo-epp622 --qos=condo --nodes=1 --cpus-per-task=2 --mem=8G --time=0-03:00:00
 ```
 
 This will produce a message similar to *Nodes il1340 are ready for job*, but the node will be different depending on what's available. To connect you can use:
@@ -152,7 +152,7 @@ Once you connect, you'll see the prompt shows your username@node. To exit simply
 Alternatively, use of `srun` will accomplish the exact same as `salloc` but will connect you immediately with a node with using `ssh`.
 
 ```bash
-srun --account ISAAC-UTK0318 --partition=condo-epp622 --qos=condo --nodes=1 --ntasks=2 --mem=8G --time=0-03:00:00 --pty /bin/bash
+srun --account ISAAC-UTK0318 --partition=condo-epp622 --qos=condo --nodes=1 --cpus-per-task=2 --mem=8G --time=0-03:00:00 --pty /bin/bash
 ```
 
 A list of useful commands and topics to mention:
