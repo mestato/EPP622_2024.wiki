@@ -39,10 +39,11 @@ echo "${SLURM_ARRAY_TASK_ID}" > ${SLURM_ARRAY_TASK_ID}.txt
 
 What is SLURM_ARRAY_TASK_ID in this script and what is it doing?
 
+
+
 <details>
   <summary>Click to see the answer</summary>
-
-  The `SLURM_ARRAY_TASK_ID` variable is created when the job is run with `sbatch`. This variable depends on the range specified in `--array` and even though it appears only once in the above script it will run all of the the commands (echo in this example) for each and every task id.
+  > The `SLURM_ARRAY_TASK_ID` variable is created when the job is run with `sbatch`. This variable depends on the range specified in `--array` and even though it appears only once in the above script it will run all of the the commands (echo in this example) for each and every task id.
 
 </details>
 
@@ -58,7 +59,7 @@ New files are created, showing the array of 4 jobs. And new slurm output file na
 <details>
   <summary>Click to see the answer</summary>
 
-  There should be 4 `.txt` files from 1-4 and 4 slurm.out files with the job_id and corresponding `SLURM_ARRAY_TASK_ID` in the title.
+  > There should be 4 `.txt` files from 1-4 and 4 slurm.out files with the job_id and corresponding `SLURM_ARRAY_TASK_ID` in the title.
 
 </details>
 
