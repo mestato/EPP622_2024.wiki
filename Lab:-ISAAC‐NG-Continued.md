@@ -134,6 +134,19 @@ samtools view -S -b <input.sam> > <output.bam>
 
 
 ### More tips and tricks for using ISAAC-NG and UTK HPSC resources
+
+If you want a simple, interactive session, the following `salloc` slurm command will request a node for you:
+
+```bash
+salloc --account ACF-UTK0318 --partition=condo-epp622 --qos=condo --nodes=1 --ntasks=2 --mem=8G --time=0-03:00:00
+```
+
+use of `srun` will accomplish the same as `salloc` but will connect you immediately with a node with using `ssh`.
+
+```bash
+srun --account ACF-UTK0318 --partition=condo-epp622 --qos=condo --nodes=1 --ntasks=2 --mem=8G --time=0-03:00:00 --pty /bin/bash
+```
+
 - [ ] salloc / srun for interactive session
 - [ ] cancelling jobs
 - [ ] common useful commands
