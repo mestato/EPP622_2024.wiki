@@ -43,7 +43,8 @@ What is SLURM_ARRAY_TASK_ID in this script and what is it doing?
 
 <details>
   <summary>Click to see the answer</summary>
-  > The `SLURM_ARRAY_TASK_ID` variable is created when the job is run with `sbatch`. This variable depends on the range specified in `--array` and even though it appears only once in the above script it will run all of the the commands (echo in this example) for each and every task id.
+
+> The `SLURM_ARRAY_TASK_ID` variable is created when the job is run with `sbatch`. This variable depends on the range specified in `--array` and even though it appears only once in the above script it will run all of the the commands (echo in this example) for each and every task id.
 
 </details>
 
