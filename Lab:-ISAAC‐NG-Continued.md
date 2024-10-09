@@ -160,6 +160,7 @@ A list of useful commands and topics to mention:
 - showpartitions
 - sinfo
 - squeue
+- scontrol show job <job_id>
 - transferring data with dtn[12]
 - tour of resources
   - home/scratch/projects
