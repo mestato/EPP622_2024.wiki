@@ -91,8 +91,12 @@ infile=$(sed -n -e "${SLURM_ARRAY_TASK_ID} p" filenames.txt)
 
 outfile=$(echo $infile | sed 's/_1.fastq/.sam/')
 
+mkdir -p array_results
+
+module load bwa
+
 bwa mem \
--o ${outfile} \
+-o ./array_results${outfile} \
 /lustre/isaac/proj/UTK0318/reference/solenopsis_invicta_genome_chr_3.fna \
 ${infile}
 ```
