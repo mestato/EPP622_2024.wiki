@@ -1,19 +1,3 @@
-## TO ADD:
-- [ ] salloc / srun for interactive session
-- [ ] cancelling jobs
-- [ ] common useful commands
-  - [ ] showpartitions
-  - [ ] sinfo
-  - [ ] squeue
-- [ ] email and error logs
-- [ ] transferring data with dtn[12]
-- [ ] tour of resources
-  - [ ] home/scratch/projects
-  - [ ] Open OnDemand RStudio
-  - [ ] Open OnDemand Jupyter
-  - [ ] Open OnDemand shell
-  - [ ] Globus
-
 ### Multiple jobs - array script
 
 Return to your analysis directory from last lab.
@@ -108,4 +92,59 @@ bwa mem \
 ${infile}
 ```
 
-Submit and see if it worked.
+This will request 4 simultaneous jobs of bwa mem, each with ntasks=4.
+
+Submit and see if it worked. 
+
+What happens when you use `squeue --me`?
+
+<details>
+  <summary>Click to see the answer</summary>
+
+> You should have 4 running jobs, each with an identical `JOBID` prefix and a suffix corresponding to the `SLURM_ARRAY_TASK_ID`. Cool! 
+
+</details>
+
+You should have results in your `array_results` directory.
+
+### Challenge - putting it all together
+
+Now that you've successfully used sbatch for individual and parallel jobs, it's time to put the skills you've acquired to the test! We currently have large `.sam` files, and we want to convert them to `.bam` files.
+
+Complete the following:
+1. Create an appropriate SBATCH header for a file called `array-samtools.qsh`.
+2. Check to see which versions of samtools are available on ISAAC-NG.
+3. Have your new sbatch script load the *newest* version of samtools.
+4. Create a way to connect the `.sam` files in array_results to a task_array (using filenames.txt approach).
+5. Rename the output files with `.bam`.
+6. Run `samtools view` to produce a `.bam` file in `array_results` directory.
+
+A few hints!
+
+- You can re-use much of the previous array-bwa.qsh file.
+- You can re-use the `filenames.txt` approach from before, using the full paths from your `.sam` results.
+```bash
+realpath array_results/*sam > filenames.txt
+```
+
+Converting sam to bam:
+```bash
+samtools view -S -b <input.sam> > <output.bam>
+```
+
+
+### More tips and tricks for using ISAAC-NG and UTK HPSC resources
+- [ ] salloc / srun for interactive session
+- [ ] cancelling jobs
+- [ ] common useful commands
+  - [ ] showpartitions
+  - [ ] sinfo
+  - [ ] squeue
+- [ ] email and error logs
+- [ ] transferring data with dtn[12]
+- [ ] tour of resources
+  - [ ] home/scratch/projects
+  - [ ] Open OnDemand RStudio
+  - [ ] Open OnDemand Jupyter
+  - [ ] Open OnDemand shell
+  - [ ] Globus
