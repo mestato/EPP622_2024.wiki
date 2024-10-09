@@ -15,9 +15,14 @@
   - [ ] Globus
 
 ### Multiple jobs - array script
-Remove the slurm and sam files.
 
-Task arrays are great but the scheduler assumes all data can be referred to by a convenient range of numbers, in this case 1 to 4. Let see how this works. In array-example.qsh, put
+Return to your analysis directory from last lab.
+
+```bash
+cd /lustre/isaac/proj/UTK0318/analysis/<your directory>
+```
+
+`Task arrays` are great but the scheduler assumes all data can be referred to by a convenient range of numbers, in this case 1 to 4. Let's see how this works. In array-example.qsh, put
 ```bash
 #!/bin/bash
 #SBATCH -J bwa
@@ -32,6 +37,15 @@ Task arrays are great but the scheduler assumes all data can be referred to by a
 echo "${SLURM_ARRAY_TASK_ID}" > ${SLURM_ARRAY_TASK_ID}.txt
 ```
 
+What is SLURM_ARRAY_TASK_ID in this script and what is it doing?
+
+<details>
+  <summary>Click to see the answer</summary>
+
+  The `SLURM_ARRAY_TASK_ID` variable is created when the job is run with `sbatch`. This variable depends on the range specified in `--array` and even though it appears only once in the above script it will run all of the the commands (echo in this example) for each and every task id.
+
+</details>
+
 Note we need ntasks=4 because we have 4 tasks. 
 
 Submit the script
@@ -39,9 +53,16 @@ Submit the script
 sbatch array-example.qsh
 ```
 
-New files are created, showing the array of 4 jobs. And new slurm output file names.
+New files are created, showing the array of 4 jobs. And new slurm output file names. Check them out. What do you see?
 
-But our files aren't named 1-4. We can make aliases OR we can use some more clever sed. 
+<details>
+  <summary>Click to see the answer</summary>
+
+  There should be 4 `.txt` files from 1-4 and 4 slurm.out files with the job_id and corresponding `SLURM_ARRAY_TASK_ID` in the title.
+
+</details>
+
+But our actual sequence files aren't named 1-4. We can make aliases OR we can use some more clever sed. 
 
 Start by putting those names in a file:
 ```bash
