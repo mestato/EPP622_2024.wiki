@@ -45,7 +45,7 @@ But our files aren't named 1-4. We can make aliases OR we can use some more clev
 
 Start by putting those names in a file:
 ```bash
-ls *fastq > filenames.txt
+ls /lustre/isaac/proj/UTK0318/raw_data/GBS_reads/*fastq > filenames.txt
 ```
 
 You can check it worked with nano or cat.
