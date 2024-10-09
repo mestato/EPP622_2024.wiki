@@ -83,7 +83,7 @@ In simple-bwa.qsh, put
 #!/bin/bash
 #SBATCH -J bwa
 #SBATCH --nodes=1
-#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
 #SBATCH -A ISAAC-UTK0318
 #SBATCH -p condo-epp622
 #SBATCH -q condo
@@ -114,7 +114,7 @@ Let's build a for loop in an sbatch script called loop-bwa.qsh:
 #!/bin/bash
 #SBATCH -J bwa_loop
 #SBATCH --nodes=1
-#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
 #SBATCH -A ISAAC-UTK0318
 #SBATCH -p condo-epp622
 #SBATCH -q condo
