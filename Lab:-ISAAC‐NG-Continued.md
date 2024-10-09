@@ -138,26 +138,34 @@ samtools view -S -b <input.sam> > <output.bam>
 If you want a simple, interactive session, the following `salloc` slurm command will request a node for you:
 
 ```bash
-salloc --account ACF-UTK0318 --partition=condo-epp622 --qos=condo --nodes=1 --ntasks=2 --mem=8G --time=0-03:00:00
+salloc --account ISAAC-UTK0318 --partition=condo-epp622 --qos=condo --nodes=1 --ntasks=2 --mem=8G --time=0-03:00:00
 ```
 
-use of `srun` will accomplish the same as `salloc` but will connect you immediately with a node with using `ssh`.
+This will produce a message similar to *Nodes il1340 are ready for job*, but the node will be different depending on what's available. To connect you can use:
 
 ```bash
-srun --account ACF-UTK0318 --partition=condo-epp622 --qos=condo --nodes=1 --ntasks=2 --mem=8G --time=0-03:00:00 --pty /bin/bash
+ssh <node name from above>
 ```
 
-- [ ] salloc / srun for interactive session
-- [ ] cancelling jobs
-- [ ] common useful commands
-  - [ ] showpartitions
-  - [ ] sinfo
-  - [ ] squeue
-- [ ] email and error logs
-- [ ] transferring data with dtn[12]
-- [ ] tour of resources
-  - [ ] home/scratch/projects
-  - [ ] Open OnDemand RStudio
-  - [ ] Open OnDemand Jupyter
-  - [ ] Open OnDemand shell
-  - [ ] Globus
+Once you connect, you'll see the prompt shows your username@node. To exit simply type `exit`. You may have to type `exit` a second time or `scancel` the allocation to free up the resource.
+
+Alternatively, use of `srun` will accomplish the exact same as `salloc` but will connect you immediately with a node with using `ssh`.
+
+```bash
+srun --account ISAAC-UTK0318 --partition=condo-epp622 --qos=condo --nodes=1 --ntasks=2 --mem=8G --time=0-03:00:00 --pty /bin/bash
+```
+
+A list of useful commands and topics to mention:
+- scancel
+- showpartitions
+- sinfo
+- squeue
+- transferring data with dtn[12]
+- tour of resources
+  - home/scratch/projects
+- [Open OnDemand](https://oit.utk.edu/hpsc/isaac-secure/open-ondemand-on-secure-enclave/)
+  - Open OnDemand RStudio
+  - Open OnDemand Jupyter
+  - Open OnDemand shell
+  - Open OnDemand file browser
+  - Globus
