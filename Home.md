@@ -124,3 +124,4 @@ cd /lustre/isaac/proj/UTK0318
 ### Class 15. Thursday October 10 - ISAAC‐NG Continued
 * In person and recorded.
 * [Lab: ISAAC‐NG Continued](https://github.com/mestato/EPP622_2024/wiki/Lab:-ISAAC%E2%80%90NG-Continued)
+* [Class Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=a89f075b-0562-41ad-b842-b2050170770d)
