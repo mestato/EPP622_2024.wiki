@@ -132,6 +132,34 @@ Converting sam to bam:
 samtools view -S -b <input.sam> > <output.bam>
 ```
 
+### Answer!
+
+```bash
+#!/bin/bash
+#SBATCH -J samtools_task_array
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=4
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p condo-epp622
+#SBATCH -q condo
+#SBATCH -t 00:10:00
+#SBATCH --array=1-4
+
+realpath ./array_results/*.sam > filenames.txt
+
+infile=$(sed -n -e "${SLURM_ARRAY_TASK_ID} p" filenames.txt)
+
+outfile=$( basename $infile | sed 's/.sam/.bam/' )
+
+module load samtools/1.16.1-gcc
+
+samtools view \
+  -S \
+  -b \
+  ${infile} > ./array_results/${outfile}
+```
+
+
 
 ### More tips and tricks for using ISAAC-NG and UTK HPSC resources
 
