@@ -59,6 +59,8 @@ cd /lustre/isaac/proj/UTK0318
 ## Full Schedule
 
 [[Classes 1-6]] - Intro to command line
+
+
 [[Classes 7-13]] - Variant Calling
 
 
@@ -73,3 +75,20 @@ cd /lustre/isaac/proj/UTK0318
 * In person and recorded.
 * [Lab: ISAAC‐NG Continued](https://github.com/mestato/EPP622_2024/wiki/Lab:-ISAAC%E2%80%90NG-Continued)
 * [Class Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=a89f075b-0562-41ad-b842-b2050170770d)
+
+### Class 16. Tuesday October 15 - Long Reads I
+* In person and recorded.
+* Slides: [Long Reads]()
+* Reading: [Opportunities and challenges in long-read sequencing data analysis](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-020-1935-5) - Amarasinghe 2020
+* Lab: Long Reads I - [[Long Read QC and Assembly]]
+* Class & Lab Recording - coming soon
+
+### Class 17. Thursday October 17 - Long Reads I
+* In person and recorded.
+* Slides: [Reference Genomes]()
+* Reading
+  * [Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm](https://www.nature.com/articles/s41592-020-01056-5) Cheng et al 2021
+  * [BUSCO: Assessing Genome Assembly and Annotation Completeness](https://pubmed.ncbi.nlm.nih.gov/31020564/) - Mathieu Seppey et al 2019
+  * [The Human Pangenome Project: a global resource to map genomic diversity](https://www.nature.com/articles/s41586-022-04601-8) - Wang et al. 2022
+* Lab: Long Reads II - [[CONDA]]; [[BUSCO, Dot Plots, SyRI]]
+* Class & Lab Recording - coming soon
