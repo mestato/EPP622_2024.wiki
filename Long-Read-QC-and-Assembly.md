@@ -80,25 +80,27 @@ Now, lets work on our submission script, run_longqc.qsh
 #!/bin/bash
 #SBATCH -J bwa
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=6
 #SBATCH -A ISAAC-UTK0318
 #SBATCH -p condo-epp622
 #SBATCH -q condo
 #SBATCH -t 00:30:00
 #SBATCH --array=1-3
 
+eval "$(conda shell.bash hook)"
 mamba activate longqc
 infile=$(sed -n -e "${SLURM_ARRAY_TASK_ID} p" files.txt)
 base=$( basename $infile | sed 's/.fastq.gz//' )
 
 python3 ~/miniforge3/bin/longQC.py sampleqc \
 -x pb-hifi \
--p 4 \
+-p 6 \
 -d \
 -o $base \ 
 $infile
 
 ```
+* the eval statement is required for conda/mamba to work. You need this because slurm does not execute your .bashrc file when running each job. This makes slurm inherit your mamba/conda install.
 * `-x` selects which mode you want to run it in
 * `-p` number of threads
 * `-d` makes minimap run in parallel; speeds up process
@@ -109,6 +111,8 @@ Run it
 ```
 sbatch run_longqc.qsh
 ```
+Check on it. It will take about 10 minutes.
+
 ### Copying QC to Desktop
 
 Instead let's just copy the output web summaries of longqc and fastqc to our laptops to look at them.
