@@ -52,6 +52,8 @@ And now we still need to activate that environment in order to use the software.
 ```
 mamba activate longqc
 ```
+You will need to activate the environment whenever you log in again (similar to module load).
+
 You can tell that it was installed properly by just calling the software (this is a python script and so i had to supply the full path, if its just an executable then bash should find it without the path):
 ```
 python3 ~/miniforge3/bin/longQC.py
@@ -60,11 +62,14 @@ python3 ~/miniforge3/bin/longQC.py
 ### Run longqc
 Now we are ready to actually assess the quality of our data. 
 
-These are the names of my PacBio data files:
+Lets symobolically link to the fastqc.gz files.
 
-<img width="425" alt="Screen Shot 2022-10-04 at 10 12 04 AM" src="https://user-images.githubusercontent.com/59701737/193843038-33abe6c3-b5bb-4486-80df-a00ed9e9bb95.png">
+```
+ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/CherBrave_Run* .
+ls
+```
 
-Because each file takes a while for longqc to work through, it's easier to go through the files with a for loop like below.
+Lets create a job array for isaac.
 ```
 ## don't actually do for class; this is just an example
 ## you would symbolically link all of your fastq.gz files
