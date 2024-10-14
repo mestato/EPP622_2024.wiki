@@ -69,26 +69,46 @@ ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/CherBrave_Run* .
 ls
 ```
 
-Lets create a job array for isaac.
+Lets create a job array for isaac. First, lets get our list of filenames into a file
 ```
-## don't actually do for class; this is just an example
-## you would symbolically link all of your fastq.gz files
-for f in *.fastq.gz
-do
-    python /sphinx_local/software/LongQC/longQC.py sampleqc \
-    -x pb-hifi \
-    -p 15 \
-    -d \ 
-    -o ${f%%_m*}_output \ 
-    $f 
-done
+ls *fastq.gz > files.txt
 ```
-* `-x` selects which mode you want to run it in. pb-hifi isn't an option in their actual documentation, but if you look at the actual python script it is.
+Check that it worked with nano, cat or head.
+
+Now, lets work on our submission script, run_longqc.qsh
+```
+#!/bin/bash
+#SBATCH -J bwa
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=4
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p condo-epp622
+#SBATCH -q condo
+#SBATCH -t 00:30:00
+#SBATCH --array=1-3
+
+mamba activate longqc
+infile=$(sed -n -e "${SLURM_ARRAY_TASK_ID} p" files.txt)
+base=$( basename $infile | sed 's/.fastq.gz//' )
+
+python3 ~/miniforge3/bin/longQC.py sampleqc \
+-x pb-hifi \
+-p 4 \
+-d \
+-o $base \ 
+$infile
+
+```
+* `-x` selects which mode you want to run it in
 * `-p` number of threads
 * `-d` makes minimap run in parallel; speeds up process
-* `-o` name of output folder to generate and put results in and can't already exist in directory; The {f%%_m*} part of the for loop strips everything after _m from the file name to make the folders CherBrave_Run1, CherBrave_Run2, and CherBrave_Run3.
+* `-o` name of output folder to generate and put results in and can't already exist in directory
 * `input file` name of file (can be a .bam or .fastq) to run longqc on
 
+Run it
+```
+sbatch run_longqc.qsh
+```
 ### Copying QC to Desktop
 
 Instead let's just copy the output web summaries of longqc and fastqc to our laptops to look at them.
