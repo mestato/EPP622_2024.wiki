@@ -22,7 +22,8 @@ Then, run the script -
 ```
 bash Miniforge3-Linux-x86_64.sh
 ```
-Conda will be installed. You will have to scroll through the user agreement then type "yes" to accept. Then accept the default location. **Important, when it asks if you want to initialize by default, type "yes" (no is the default). **
+Conda will be installed. You will have to scroll through the user agreement then type "yes" to accept. Then accept the default location. 
+**Important, when it asks if you want to initialize by default, type "yes" (no is the default). **
 
 Now log out and then log back in. 
 
