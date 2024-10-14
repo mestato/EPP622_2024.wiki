@@ -111,7 +111,7 @@ Run it
 ```
 sbatch run_longqc.qsh
 ```
-Check on it. It will take about 10 minutes.
+Check on it. It will take about 20 minutes once it starts running.
 
 ### Copying QC to Desktop
 
