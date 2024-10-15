@@ -42,7 +42,7 @@ mkdir 1_fastqc
 cd 1_fastqc
 ```
 
-### Install longqc
+### Install fastqc
 
 Now that we have conda installed and configured, we can think about looking at our raw data. You should always look at your raw data prior to doing anything with it! PacBio and Nanopore often come with their own quality check files, which are useful, but we'll still run fastqc as a check.
 
@@ -82,7 +82,7 @@ ls *fastq.gz > files.txt
 ```
 Check that it worked with nano, cat or head.
 
-Now, lets work on our submission script, run_longqc.qsh
+Now, lets work on our submission script, run_fastqc.qsh
 ```
 #!/bin/bash
 #SBATCH -J fastqc
