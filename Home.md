@@ -80,7 +80,8 @@ cd /lustre/isaac/proj/UTK0318
 * In person and recorded.
 * Slides: [Long Reads and Conda](https://docs.google.com/presentation/d/1LeA1Z1KGKYFd7jZUTAXmcBVKcdZcJicChr3OjlySwR4/edit#slide=id.g2a44988d0ea_0_31)
 * Reading: 
-  * [Opportunities and challenges in long-read sequencing data analysis](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-020-1935-5) - Amarasinghe 2020
+  * [Method of the year: long-read sequencing](https://www.nature.com/articles/s41592-022-01730-w) Marx, 2024
+  * [Genomics in the long-read sequencing era](https://www.sciencedirect.com/science/article/pii/S0168952523001191) van Dijk et al, 2023
   * [Conda Cheat Sheet](https://docs.conda.io/projects/conda/en/latest/_downloads/843d9e0198f2a193a3484886fa28163c/conda-cheatsheet.pdf)
 * Lab: Long Reads I - [[Install Conda and Long Read QC]]
 * Class & Lab Recording - coming soon
