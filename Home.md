@@ -37,8 +37,8 @@ cd /lustre/isaac/proj/UTK0318
 14 | Tuesday | October 8 | No Class | Fall Break
 15 | Thursday | October 10 | ISAAC | In person and recorded.
 16 | Tuesday | October 15 | Long Reads I | In person and recorded.
-17 | Thursday | October 17 | Long Reads II | In person and recorded. Project proposal due at midnight.
-18 | Tuesday | October 22 | Long Reads III | In person and recorded.
+17 | Thursday | October 17 | Long Reads II | In person and recorded. 
+18 | Tuesday | October 22 | Long Reads III | In person and recorded. Project proposal due at midnight.
 19 | Thursday | October 24 | Long Reads IV | In person and recorded.
 20 | Tuesday | October 29 | No new material. | Optional work on Test 3 in class.
 21 | Thursday | October 31 | No new material. | Optional work on Test 3 in class.
