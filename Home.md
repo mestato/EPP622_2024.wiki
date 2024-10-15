@@ -78,6 +78,7 @@ cd /lustre/isaac/proj/UTK0318
 
 ### Class 16. Tuesday October 15 - Long Reads I
 * In person and recorded.
+* Talk about [[Final Project]]. Send a proposal via canvas by **Tuesday October 22**. Proposal should be less than one page and cover your general idea 
 * Slides: [Long Reads and Conda](https://docs.google.com/presentation/d/1LeA1Z1KGKYFd7jZUTAXmcBVKcdZcJicChr3OjlySwR4/edit#slide=id.g2a44988d0ea_0_31)
 * Reading: 
   * [Method of the year: long-read sequencing](https://www.nature.com/articles/s41592-022-01730-w) Marx, 2024
