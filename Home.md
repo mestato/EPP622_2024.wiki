@@ -79,7 +79,9 @@ cd /lustre/isaac/proj/UTK0318
 ### Class 16. Tuesday October 15 - Long Reads I
 * In person and recorded.
 * Slides: [Long Reads and Conda](https://docs.google.com/presentation/d/1LeA1Z1KGKYFd7jZUTAXmcBVKcdZcJicChr3OjlySwR4/edit#slide=id.g2a44988d0ea_0_31)
-* Reading: [Opportunities and challenges in long-read sequencing data analysis](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-020-1935-5) - Amarasinghe 2020
+* Reading: 
+  * [Opportunities and challenges in long-read sequencing data analysis](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-020-1935-5) - Amarasinghe 2020
+  * [Conda Cheat Sheet](https://docs.conda.io/projects/conda/en/latest/_downloads/843d9e0198f2a193a3484886fa28163c/conda-cheatsheet.pdf)
 * Lab: Long Reads I - [[Install Conda and Long Read QC]]
 * Class & Lab Recording - coming soon
 
