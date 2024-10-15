@@ -78,17 +78,17 @@ cd /lustre/isaac/proj/UTK0318
 
 ### Class 16. Tuesday October 15 - Long Reads I
 * In person and recorded.
-* Slides: [Long Reads]()
+* Slides: [Long Reads and Conda](https://docs.google.com/presentation/d/1LeA1Z1KGKYFd7jZUTAXmcBVKcdZcJicChr3OjlySwR4/edit#slide=id.g2a44988d0ea_0_31)
 * Reading: [Opportunities and challenges in long-read sequencing data analysis](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-020-1935-5) - Amarasinghe 2020
-* Lab: Long Reads I - [[Long Read QC and Assembly]]
+* Lab: Long Reads I - [[Long Read QC]]
 * Class & Lab Recording - coming soon
 
 ### Class 17. Thursday October 17 - Long Reads I
 * In person and recorded.
-* Slides: [Reference Genomes]()
+* Slides: [Reference Genomes and Assembly]()
 * Reading
   * [Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm](https://www.nature.com/articles/s41592-020-01056-5) Cheng et al 2021
   * [BUSCO: Assessing Genome Assembly and Annotation Completeness](https://pubmed.ncbi.nlm.nih.gov/31020564/) - Mathieu Seppey et al 2019
   * [The Human Pangenome Project: a global resource to map genomic diversity](https://www.nature.com/articles/s41586-022-04601-8) - Wang et al. 2022
-* Lab: Long Reads II - [[CONDA]]; [[BUSCO, Dot Plots, SyRI]]
+* Lab: Long Reads II - [[Assembly]]
 * Class & Lab Recording - coming soon
