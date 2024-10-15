@@ -86,7 +86,7 @@ cd /lustre/isaac/proj/UTK0318
 * Lab: Long Reads I - [[Install Conda and Long Read QC]]
 * Class & Lab Recording - coming soon
 
-### Class 17. Thursday October 17 - Long Reads I
+### Class 17. Thursday October 17 - Long Reads II
 * In person and recorded.
 * Slides: [Structural Variants]()
 * Reading
