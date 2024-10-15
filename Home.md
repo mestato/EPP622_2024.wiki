@@ -88,10 +88,7 @@ cd /lustre/isaac/proj/UTK0318
 
 ### Class 17. Thursday October 17 - Long Reads I
 * In person and recorded.
-* Slides: [Reference Genomes and Assembly]()
+* Slides: [Structural Variants]()
 * Reading
-  * [Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm](https://www.nature.com/articles/s41592-020-01056-5) Cheng et al 2021
-  * [BUSCO: Assessing Genome Assembly and Annotation Completeness](https://pubmed.ncbi.nlm.nih.gov/31020564/) - Mathieu Seppey et al 2019
-  * [The Human Pangenome Project: a global resource to map genomic diversity](https://www.nature.com/articles/s41586-022-04601-8) - Wang et al. 2022
-* Lab: Long Reads II - [[Assembly]]
+* Lab: Long Reads II - 
 * Class & Lab Recording - coming soon
