@@ -80,7 +80,7 @@ cd /lustre/isaac/proj/UTK0318
 * In person and recorded.
 * Slides: [Long Reads and Conda](https://docs.google.com/presentation/d/1LeA1Z1KGKYFd7jZUTAXmcBVKcdZcJicChr3OjlySwR4/edit#slide=id.g2a44988d0ea_0_31)
 * Reading: [Opportunities and challenges in long-read sequencing data analysis](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-020-1935-5) - Amarasinghe 2020
-* Lab: Long Reads I - [[Long Read QC]]
+* Lab: Long Reads I - [[Install Conda and Long Read QC]]
 * Class & Lab Recording - coming soon
 
 ### Class 17. Thursday October 17 - Long Reads I
