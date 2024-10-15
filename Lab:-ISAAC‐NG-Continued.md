@@ -184,12 +184,12 @@ srun --account ISAAC-UTK0318 --partition=condo-epp622 --qos=condo --nodes=1 --cp
 ```
 
 A list of useful commands and topics to mention:
-- scancel
-- showpartitions
-- sinfo
-- squeue -o "%i %P %j %C %m %q" --me
-- scontrol show job <job_id>
-- sacctmgr show qos where name=campus
+- `scancel`
+- `showpartitions`
+- `sinfo`
+- `squeue -o "%i %P %j %C %m %q" --me`
+- `scontrol show job <job_id>`
+- `sacctmgr show qos where name=campus`
 - transferring data with dtn[12]
 - tour of resources
   - home/scratch/projects
