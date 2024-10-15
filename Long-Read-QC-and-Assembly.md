@@ -111,10 +111,11 @@ Check on it with sbatch.
 
 ### Copying QC to Desktop
 
-Let's copy the output web summaries of fastqc to our laptops to look at them.
+Let's copy the output web summaries of fastqc to our laptops to look at them. Remember, when copying data to/from isaac, we should use the [data transfer nodes](https://oit.utk.edu/hpsc/isaac-open-enclave-new-kpb/data-transfer-new-cluster-kpb-2/).
+
+Navigate to where you want to save the QC reports on your laptop then
 
 ```
-## navigate to where you want to save the QC reports on your laptop
 scp <your username>@dtn1.isaac.utk.edu:/lustre/isaac/proj/UTK0318/dogwood_genome/analysis/<yourusername>/1_fastqc/*html .
 ```
 If you are you using a mac with zsh shell, this will probably throw an error about no matches being found, if that's the case you can escape the wildcard like this:
