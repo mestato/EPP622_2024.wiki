@@ -91,5 +91,14 @@ cd /lustre/isaac/proj/UTK0318
 * In person and recorded.
 * Slides: [Structural Variants]()
 * Reading
+* Lab: Long Reads II - [[Long Read Mapping and Calling SVs with CuteSV]]
+* Class & Lab Recording - coming soon
+
+### Class 18. Tuesday October 22 - Long Reads III
+* In person and recorded.
+* Slides:
+* Reading
 * Lab: Long Reads II - 
 * Class & Lab Recording - coming soon
+
+
