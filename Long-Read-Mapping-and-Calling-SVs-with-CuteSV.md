@@ -1,6 +1,12 @@
 ## Map Reads with Minimap2
 
 Create directory and link to reference genome and read files
+```
+cd /lustre/isaac/proj/UTK0318/dogwood_genome/<yourusername>
+mkdir 2_minimap2
+cd 2_minimap2
+ln -s
+```
 
 Install minimap2
 
