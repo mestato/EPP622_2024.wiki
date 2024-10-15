@@ -87,17 +87,17 @@ Now, lets work on our submission script, run_longqc.qsh
 #!/bin/bash
 #SBATCH -J fastqc
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=2
+#SBATCH --cpus-per-task=3
 #SBATCH -A ISAAC-UTK0318
 #SBATCH -p condo-epp622
 #SBATCH -q condo
-#SBATCH -t 00:10:00
+#SBATCH -t 00:30:00
 #SBATCH --array=1-3
 
 eval "$(conda shell.bash hook)"
 conda activate fastqc
 infile=$(sed -n -e "${SLURM_ARRAY_TASK_ID} p" files.txt)
-fastqc -t 2 $infile
+fastqc -t 3 $infile
 
 ```
 The eval statement is required for conda to work. You need this because slurm does not execute your .bashrc file when running each job. This makes slurm inherit your conda install. I haven't been successful getting mamba to work with slurm, but I do still prefer it for centaur/sphinx.
