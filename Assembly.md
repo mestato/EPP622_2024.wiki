@@ -1,10 +1,38 @@
 ## Assembly
 
-We use Hifiasm for genome assembly, which incorporates HiFi and Hi-C data to generate an assembly. For more information see their [documentation](https://hifiasm.readthedocs.io/en/latest/), [github](https://github.com/chhylp123/hifiasm), or [publication](https://www.nature.com/articles/s41592-020-01056-5). Output is a haplotype resolved assembly (i.e. you'll have two separate files for the contiguous haplotype 1 and 2). We don't have enough cores for everyone to run this either, but here's an example of what you could run if you were assembling your own genome.
+We use Hifiasm for genome assembly, which incorporates HiFi and Hi-C data to generate an assembly. For more information see their [documentation](https://hifiasm.readthedocs.io/en/latest/), [github](https://github.com/chhylp123/hifiasm), or [publication](https://www.nature.com/articles/s41592-020-01056-5). Output is a haplotype resolved assembly (i.e. you'll have two separate files for the contiguous haplotype 1 and 2).
 
 ```
-## Just an example; don't run this for class
-## Open up a screen session and run:
+cd /lustre/isaac/proj/UTK0318/dogwood_genome/analysis/<yourusername>
+mkdir 2_hifiasm
+cd 2_hifiasm
+ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/*fastq.gz .
+ls -l
+```
+
+Now we will do our conda install, activate the environment, and test that it works
+```
+mamba create -n hifiasm bioconda::hifiasm
+conda activate hifiasm
+hifiasm
+```
+
+Now we need to build a slurm script
+```
+#!/bin/bash
+#SBATCH -J hifiasm
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=40
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p condo-epp622
+#SBATCH -q condo
+#SBATCH -t 00:30:00
+#SBATCH --array=1-3
+
+eval "$(conda shell.bash hook)"
+conda activate fastqc
+infile=$(sed -n -e "${SLURM_ARRAY_TASK_ID} p" files.txt)
+fastqc -t 3 $infile
 <location of hifiasm>/hifiasm \
 	-o Cornus_florida_CherokeeBrave_v.3.0.0 \
 	-t 40 \
