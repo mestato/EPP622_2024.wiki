@@ -89,10 +89,10 @@ cd /lustre/isaac/proj/UTK0318
 
 ### Class 17. Thursday October 17 - Long Reads II
 * In person and recorded.
-* Slides: [Structural Variants]()
+* Slides: [Structural Variants](https://docs.google.com/presentation/d/1sRMmasMTcsfUx6JgZUcJBVyvOMMwVRBkv_y8BXdnA8s/edit?usp=sharing)
 * Reading/Viewing
   * [A very nice lecture from Aaron Quinlan on SVs](https://www.youtube.com/watch?v=Skfzw5LwJq0)
-
+  * [Long-read-based human genomic structural variation detection with cuteSV](https://link.springer.com/article/10.1186/s13059-020-02107-y) Jiang et al 2020
 * Reading
 * Lab: Long Reads II - [[Long Read Mapping and Calling SVs with CuteSV]]
 
