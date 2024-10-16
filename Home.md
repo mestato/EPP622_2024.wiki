@@ -90,6 +90,9 @@ cd /lustre/isaac/proj/UTK0318
 ### Class 17. Thursday October 17 - Long Reads II
 * In person and recorded.
 * Slides: [Structural Variants]()
+* Reading/Viewing
+  * [A very nice lecture from Aaron Quinlan on SVs](https://www.youtube.com/watch?v=Skfzw5LwJq0)
+
 * Reading
 * Lab: Long Reads II - [[Long Read Mapping and Calling SVs with CuteSV]]
 
