@@ -6,7 +6,7 @@ cd /lustre/isaac/proj/UTK0318/dogwood_genome/<yourusername>
 mkdir 2_minimap2
 cd 2_minimap2
 ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/CherBrave_Run1_m64310e_211208_183918.fastq.gz
-ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Chr.fasta
+ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Chr11* .
 ```
 
 Install minimap2
@@ -16,7 +16,7 @@ conda create -n minimap2 bioconda::minimap2
 conda activate minimap2
 ```
 
-We are going to skip indexing the genome explicity (minimap2 will do it on the fly), but if you are going to run minimap2 on the same genome more than once it saves times to index once and save that index to a file. 
+I already did the indexing via an sbatch job (`minimap2 -t 3 -d AppSpring_1.0.0_Hap1.Chr11.mmi AppSpring_1.0.0_Hap1.Chr11.fasta`), so you won't need to. 
 
 Run read mapping
 ```
@@ -27,13 +27,13 @@ Run read mapping
 #SBATCH -A ISAAC-UTK0318
 #SBATCH -p condo-epp622
 #SBATCH -q condo
-#SBATCH -t 05:00:00
+#SBATCH -t 01:00:00
 #SBATCH --mail-type=END
 #SBATCH --mail-user=mstaton1@utk.edu
 
 eval "$(conda shell.bash hook)"
 conda activate minimap2
-minimap2 -ax map-hifi -t 10 AppSpring_1.0.0_Hap1.Chr.fasta CherBrave_Run1_m64310e_211208_183918.fastq.gz > CherBrave_Run1.sam
+minimap2 -ax map-hifi -t 10 AppSpring_1.0.0_Hap1.Chr11.mmi CherBrave_Run1_m64310e_211208_183918.fastq.gz > CherBrave_Run1.sam
 ```
  
 Convert sam to sorted bam , delete sam. Samtools is part of the module system, so we don't have to install it. 
