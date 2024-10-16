@@ -96,7 +96,7 @@ Create directory
 mkdir 3_cutesv
 cd 3_cutesv
 ln -s ../2_minimap2/CherBrave_Run1.bam
-ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Chr.fasta
+ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Chr11.fasta
 ```
 
 Install CuteSV
@@ -110,16 +110,16 @@ Run CuteSV with pacbio HIFI recommended options
 #!/bin/bash
 #SBATCH -J cutesv 
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=10
+#SBATCH --cpus-per-task=48
 #SBATCH -A ISAAC-UTK0318
-#SBATCH -p condo-epp622
-#SBATCH -q condo
-#SBATCH -t 05:00:00
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
 #SBATCH --mail-type=END
 #SBATCH --mail-user=mstaton1@utk.edu
 
 eval "$(conda shell.bash hook)"
-conda activate minimap2
+conda activate cutesv
 # Create output directory if it doesn't exist
 mkdir -p cuteSV_tmp
 
@@ -130,13 +130,13 @@ cuteSV \
 --diff_ratio_merging_DEL 0.5 \
 --threads 10 \
 CherBrave_Run1.bam \
-AppSpring_1.0.0_Hap1.Chr.fasta \
+AppSpring_1.0.0_Hap1.Chr11.fasta \
 CherBrave_Run1.vcf \
 ./cuteSV_tmp
 
 ```
 
-the last four arguments of cuteSV are: <sorted.bam> <reference.fa> <output.vcf> <work_dir>
+The last four arguments of cuteSV are: <sorted.bam> <reference.fa> <output.vcf> <work_dir>
 
 
 Get SV stats
