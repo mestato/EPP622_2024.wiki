@@ -44,7 +44,7 @@ Convert sam to sorted bam. Samtools is part of the module system, so we don't ha
 #!/bin/bash
 #SBATCH -J samtools
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=3
+#SBATCH --cpus-per-task=7
 #SBATCH -A ISAAC-UTK0318
 #SBATCH -p short
 #SBATCH -q short
@@ -56,9 +56,10 @@ Convert sam to sorted bam. Samtools is part of the module system, so we don't ha
 module load samtools
 samtools sort -m 4G -@ 6 -o CherBrave_Run1.bam CherBrave_Run1.sam
 samtools flagstat CherBrave_Run1.bam > CherBrave_Run1.stats
+samtools index -@ 6 CherBrave_Run1.bam
 ```
 
-I requested more memory at the top (28G) from slurm than on the command line for samtools (6 cores x 4G = 24G) because requesting the same amount initially gave me an out of memory error. This job took about 10 minutes for me.
+I requested more memory at the top (28G) from slurm than on the command line for samtools (6 cores x 4G = 24G) because requesting the same amount initially gave me an out of memory error. I also requested one additional cpu as samtools documentation says the -@ species "Number of input/output compression threads to use in addition to main thread". This job took about 10 minutes for me.
 
 Make sure the bam has content. The sam is very large (68Gb!), lets delete it
 ```
@@ -96,6 +97,7 @@ Create directory
 mkdir 3_cutesv
 cd 3_cutesv
 ln -s ../2_minimap2/CherBrave_Run1.bam
+ln -s ../2_minimap2/CherBrave_Run1.bam.bai
 ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Chr11.fasta
 ```
 
@@ -139,6 +141,8 @@ CherBrave_Run1.vcf \
 The last four arguments of cuteSV are: <sorted.bam> <reference.fa> <output.vcf> <work_dir>
 
 
-Get SV stats
+This was super fast! Less than one minute for me.
+
+Now lets get some stats
 
 ## Visualize with IGV
