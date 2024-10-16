@@ -160,3 +160,15 @@ cat CherBrave_Run1.gt.vcf.stats
 Even with only one sample and one chromsome, the bam file is huge, so I subsetted it to get just a little bit to view in IGV (commands: `samtools view CherBrave_Run1.bam AppSpring_1.0.0_Hap1_Chr11:140000000 -o CherBrave_Run1.Chr11.140M.bam` then `samtools index CherBrave_Run1.Chr11.140M.bam`).
 
 Copy all the files:
+```
+scp <yourusername>@dtn1.isaac.utk.edu:/lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Chr11.fasta\* .
+scp <yourusername>@dtn1.isaac.utk.edu:/lustre/isaac/proj/UTK0318/dogwood_genome/intermediate_files/CherBrave_Run1.Chr11.140M.bam\* .
+```
+
+Check out
+* deletion at 140743245
+* insertion at 140743907
+* duplication at 140567563 (for example find line with `grep 'SVTYPE=DUP' CherBrave_Run1.gt.vcf | tail -n 1`)
+* inversion at 140119822
+
+
