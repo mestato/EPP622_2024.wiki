@@ -46,23 +46,27 @@ Convert sam to sorted bam. Samtools is part of the module system, so we don't ha
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=3
 #SBATCH -A ISAAC-UTK0318
-#SBATCH -p condo-epp622
-#SBATCH -q condo
+#SBATCH -p short
+#SBATCH -q short
 #SBATCH -t 00:30:00
-#SBATCH --mem=13G
+#SBATCH --mem=28G
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mstaton1@utk.edu
 
 module load samtools
-samtools sort -m 4G -@ 3 -o CherBrave_Run1.bam CherBrave_Run1.sam
+samtools sort -m 4G -@ 6 -o CherBrave_Run1.bam CherBrave_Run1.sam
 samtools flagstat CherBrave_Run1.bam > CherBrave_Run1.stats
 ```
 
-Make sure the bam has content. The sam is very large, lets delete it
+I requested more memory at the top (28G) from slurm than on the command line for samtools (6 cores x 4G = 24G) because requesting the same amount initially gave me an out of memory error. This job took about 10 minutes for me.
+
+Make sure the bam has content. The sam is very large (68Gb!), lets delete it
 ```
 ls -lh *am
 rm CherBrave_Run1.sam
 ```
 
-Get alignment stats
+We already got the flagstat results, but we can also get more informative stats from qualimap. 
 ```
 conda create -n qualimap bioconda::qualimap
 conda activate qualimap
@@ -78,7 +82,7 @@ Create script to run:
 #SBATCH -p condo-epp622
 #SBATCH -q condo
 #SBATCH -t 00:30:00
-#SBATCH --mem=11G
+#SBATCH --mem=12G
 
 eval "$(conda shell.bash hook)"
 conda activate qualimap
