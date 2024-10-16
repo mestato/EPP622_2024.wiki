@@ -23,20 +23,21 @@ Run read mapping
 #!/bin/bash
 #SBATCH -J minimap2
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=10
+#SBATCH --cpus-per-task=48
 #SBATCH -A ISAAC-UTK0318
-#SBATCH -p condo-epp622
-#SBATCH -q condo
-#SBATCH -t 01:00:00
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
 #SBATCH --mail-type=END
 #SBATCH --mail-user=YOURUSERNAME@utk.edu
 
 eval "$(conda shell.bash hook)"
 conda activate minimap2
-minimap2 -ax map-hifi -t 9 AppSpring_1.0.0_Hap1.Chr11.mmi CherBrave_Run1_m64310e_211208_183918.fastq.gz > CherBrave_Run1.sam
+minimap2 -ax map-hifi -t 47 AppSpring_1.0.0_Hap1.Chr11.mmi CherBrave_Run1_m64310e_211208_183918.fastq.gz > CherBrave_Run1.sam
 ```
+We are using the short queue because the mapping would take a very long time for all of us on the class condo which is only one node. Even with 48 cores this will take an hour.
 
-We are requesting 10 threads but only using 9 because the minimap manual says about the -t option: "uses up to INT+1 threads when mapping (the extra thread is for I/O, which is frequently idle and takes little CPU time)."
+We are requesting 48 threads but only using 47 because the minimap manual says about the -t option: "uses up to INT+1 threads when mapping (the extra thread is for I/O, which is frequently idle and takes little CPU time)."
  
 Convert sam to sorted bam. Samtools is part of the module system, so we don't have to install it. 
 ```
