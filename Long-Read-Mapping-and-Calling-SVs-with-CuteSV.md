@@ -12,8 +12,8 @@ ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Ch
 Install minimap2
 
 ```
-conda create -n minimap2 python=3.8
-conda install mimimap2
+conda create -n minimap2 bioconda::minimap2
+conda activate minimap2
 ```
 
 Index genome
