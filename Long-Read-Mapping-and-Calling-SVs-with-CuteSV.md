@@ -16,19 +16,26 @@ conda create -n minimap2 bioconda::minimap2
 conda activate minimap2
 ```
 
-Index genome
-```
-minimap2 -x  map-hifi -d fortune.mmi fortune_primary_v1.4.0.fasta
-```
+We are going to skip indexing the genome explicity (minimap2 will do it on the fly), but if you are going to run minimap2 on the same genome more than once it saves times to index once and save that index to a file. 
 
 Run read mapping
 ```
-minimap2 -ax map-hifi -t 10 /pickett_flora/projects/citrus_pangenome/analysis/variant_calling/raw_data/reference/fortune.mmi /pickett_flora/projects/citrus_pangenome/analysis/variant_calling/raw_data/Australasica_ccs_consensus.fastq > Australasica.sam
+#!/bin/bash
+#SBATCH -J minimap2 
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p condo-epp622
+#SBATCH -q condo
+#SBATCH -t 00:30:00
+
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+minimap2 -ax map-hifi -t 10 AppSpring_1.0.0_Hap1.Chr.fasta CherBrave_Run1_m64310e_211208_183918.fastq.gz > CherBrave_Run1.sam
 ```
  
-Convert sam to sorted bam , delete sam
+Convert sam to sorted bam , delete sam. Samtools is part of the module system, so we don't have to install it. 
 ```
-samtools view -bS Australasica.sam > Australasica.bam
 
 ```
 
