@@ -21,7 +21,7 @@ I already did the indexing via an sbatch job (`minimap2 -t 3 -d AppSpring_1.0.0_
 Run read mapping
 ```
 #!/bin/bash
-#SBATCH -J minimap2 
+#SBATCH -J minimap2
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=10
 #SBATCH -A ISAAC-UTK0318
@@ -29,14 +29,16 @@ Run read mapping
 #SBATCH -q condo
 #SBATCH -t 01:00:00
 #SBATCH --mail-type=END
-#SBATCH --mail-user=mstaton1@utk.edu
+#SBATCH --mail-user=YOURUSERNAME@utk.edu
 
 eval "$(conda shell.bash hook)"
 conda activate minimap2
-minimap2 -ax map-hifi -t 10 AppSpring_1.0.0_Hap1.Chr11.mmi CherBrave_Run1_m64310e_211208_183918.fastq.gz > CherBrave_Run1.sam
+minimap2 -ax map-hifi -t 9 AppSpring_1.0.0_Hap1.Chr11.mmi CherBrave_Run1_m64310e_211208_183918.fastq.gz > CherBrave_Run1.sam
 ```
+
+We are requesting 10 threads but only using 9 because the minimap manual says about the -t option: "uses up to INT+1 threads when mapping (the extra thread is for I/O, which is frequently idle and takes little CPU time)."
  
-Convert sam to sorted bam , delete sam. Samtools is part of the module system, so we don't have to install it. 
+Convert sam to sorted bam. Samtools is part of the module system, so we don't have to install it. 
 ```
 #!/bin/bash
 #SBATCH -J samtools
@@ -45,7 +47,7 @@ Convert sam to sorted bam , delete sam. Samtools is part of the module system, s
 #SBATCH -A ISAAC-UTK0318
 #SBATCH -p condo-epp622
 #SBATCH -q condo
-#SBATCH -t 01:00:00
+#SBATCH -t 00:30:00
 #SBATCH --mem=13G
 
 module load samtools
@@ -53,10 +55,33 @@ samtools sort -m 4G -@ 3 -o CherBrave_Run1.bam CherBrave_Run1.sam
 samtools flagstat CherBrave_Run1.bam > CherBrave_Run1.stats
 ```
 
+Make sure the bam has content. The sam is very large, lets delete it
+```
+ls -lh *am
+rm CherBrave_Run1.sam
+```
+
 Get alignment stats
 ```
-conda install qualimap
-qualimap bamqc -bam Australasica_with_rg_sorted.bam -outdir stats -nt 5 --java-mem-size=16G
+conda create -n qualimap bioconda::qualimap
+conda activate qualimap
+```
+
+Create script to run:
+```
+#!/bin/bash
+#SBATCH -J qualimap
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=3
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p condo-epp622
+#SBATCH -q condo
+#SBATCH -t 00:30:00
+#SBATCH --mem=11G
+
+eval "$(conda shell.bash hook)"
+conda activate qualimap
+qualimap bamqc -bam CherBrave_Run1.bam -outdir bamstats -nt 3 --java-mem-size=10G
 ```
 
 ## Call SVs with CuteSV
