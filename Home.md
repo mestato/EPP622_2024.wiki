@@ -85,14 +85,13 @@ cd /lustre/isaac/proj/UTK0318
   * [Genomics in the long-read sequencing era](https://www.sciencedirect.com/science/article/pii/S0168952523001191) van Dijk et al, 2023
   * [Conda Cheat Sheet](https://docs.conda.io/projects/conda/en/latest/_downloads/843d9e0198f2a193a3484886fa28163c/conda-cheatsheet.pdf)
 * Lab: Long Reads I - [[Install Conda and Long Read QC]]
-* Class & Lab Recording - coming soon
+* [Class & Lab Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=da11f80c-863b-48e8-b492-b20b0054e266)
 
 ### Class 17. Thursday October 17 - Long Reads II
 * In person and recorded.
 * Slides: [Structural Variants]()
 * Reading
 * Lab: Long Reads II - [[Long Read Mapping and Calling SVs with CuteSV]]
-* [Class recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=da11f80c-863b-48e8-b492-b20b0054e266)
 
 ### Class 18. Tuesday October 22 - Long Reads III
 * In person and recorded.
