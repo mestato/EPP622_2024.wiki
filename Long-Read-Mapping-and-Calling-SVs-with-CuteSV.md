@@ -112,16 +112,16 @@ Run CuteSV with pacbio HIFI recommended options
 #!/bin/bash
 #SBATCH -J cutesv 
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=48
+#SBATCH --cpus-per-task=11
 #SBATCH -A ISAAC-UTK0318
 #SBATCH -p short
 #SBATCH -q short
-#SBATCH -t 03:00:00
+#SBATCH -t 01:00:00
 #SBATCH --mail-type=END
 #SBATCH --mail-user=mstaton1@utk.edu
 
 eval "$(conda shell.bash hook)"
-conda activate cutesv
+conda activate cutesv 
 # Create output directory if it doesn't exist
 mkdir -p cuteSV_tmp
 
@@ -131,9 +131,10 @@ cuteSV \
 --max_cluster_bias_DEL 1000 \
 --diff_ratio_merging_DEL 0.5 \
 --threads 10 \
+--genotype \
 CherBrave_Run1.bam \
 AppSpring_1.0.0_Hap1.Chr11.fasta \
-CherBrave_Run1.vcf \
+CherBrave_Run1.gt.vcf \
 ./cuteSV_tmp
 
 ```
@@ -144,5 +145,6 @@ The last four arguments of cuteSV are: <sorted.bam> <reference.fa> <output.vcf> 
 This was super fast! Less than one minute for me.
 
 Now lets get some stats
-
+```
+```
 ## Visualize with IGV
