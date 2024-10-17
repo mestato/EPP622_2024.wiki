@@ -94,6 +94,7 @@ cd /lustre/isaac/proj/UTK0318
   * [A very nice lecture from Aaron Quinlan on SVs](https://www.youtube.com/watch?v=Skfzw5LwJq0)
   * [Long-read-based human genomic structural variation detection with cuteSV](https://link.springer.com/article/10.1186/s13059-020-02107-y) Jiang et al 2020
 * Lab: Long Reads II - [[Long Read Mapping and Calling SVs with CuteSV]]
+* [Class and Lab Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=9f798ca4-020a-47e2-accf-b20c01483e38)
 
 ### Class 18. Tuesday October 22 - Long Reads III
 * In person and recorded.
