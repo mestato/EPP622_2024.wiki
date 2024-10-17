@@ -2,7 +2,7 @@
 
 Create directory and link to reference genome and read files
 ```
-cd /lustre/isaac/proj/UTK0318/dogwood_genome/<yourusername>
+cd /lustre/isaac/proj/UTK0318/dogwood_genome/analysis/<yourusername>
 mkdir 2_minimap2
 cd 2_minimap2
 ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/CherBrave_Run1_m64310e_211208_183918.fastq.gz
