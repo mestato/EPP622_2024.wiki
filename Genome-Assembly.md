@@ -54,24 +54,58 @@ hifiasm \
 * --h1 is the file of forward reads of HiC
 * --h2 is the file of reverse reads of HiC
 
-To explore the assembly, we need to convert from gfa to fasta format. A tool, gfatools, is available for this.
+To explore the assembly, we need to convert from gfa to fasta format. A tool, gfatools, is available for this. Its very fast, so we do not need to create a submission script.
 
 ```
 conda create -n gfatools bioconda::gfatools
+for GFA in *.p_ctg.gfa; do
+        OUT=$(echo $GFA | sed 's/.gfa/.fasta/')
+        gfatools gfa2fa $GFA > $OUT
+done
 ```
 
 ## BBMap
 
-Install
+Install and run
 ```
 conda create -n bbmap bioconda::bbmap
+stats.sh in=dd_as111_100x_assembly.hic.p_ctg.fasta > dd_as111_100x_assembly.hic.p_ctg.stats
+
 ```
+
 
 ## Compleasm
 
 Install
 ```
- conda create -n compleasm bioconda::compleasm
+conda create -n compleasm bioconda::compleasm
+```
+Link to the file
+```
+ln -s ../1_hifiasm/dd_as111_100x_assembly.hic.p_ctg.fasta .
+```
+
+Script
+```
+#!/bin/bash
+#SBATCH -J compleasm
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=mstaton1@utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate compleasm
+compleasm \
+                run \
+                -a dd_as111_100x_assembly.hic.p_ctg.fasta \
+                -o dd_as111_100x_assembly.hic.p_ctg.compleasm \
+                -t 10 \
+                -l fungi
 ```
 
 ## FCS-GX: NCBI Contaminant Screen
