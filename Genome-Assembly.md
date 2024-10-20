@@ -54,9 +54,25 @@ hifiasm \
 * --h1 is the file of forward reads of HiC
 * --h2 is the file of reverse reads of HiC
 
+To explore the assembly, we need to convert from gfa to fasta format. A tool, gfatools, is available for this.
+
+```
+conda create -n gfatools bioconda::gfatools
+```
+
 ## BBMap
 
+Install
+```
+conda create -n bbmap bioconda::bbmap
+```
+
 ## Compleasm
+
+Install
+```
+ conda create -n compleasm bioconda::compleasm
+```
 
 ## FCS-GX: NCBI Contaminant Screen
 
