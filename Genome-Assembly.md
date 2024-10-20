@@ -1,0 +1,63 @@
+## Hifiasm
+
+Note from Shade: 17.121 GB of RAM and ~22 CPU, so I think requesting 20 GB of RAM and 25 or 30 CPU on either the short or campus node for 3 hr
+
+Link to reads
+```
+ln -s /lustre/isaac/proj/UTK0318/discula_genome/raw_data/* .
+```
+
+Install
+```
+ conda create -n hifiasm bioconda::hifiasm
+```
+
+Script
+```
+#!/bin/bash
+#SBATCH -J hifiasm
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mem=192G
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=mstaton1@utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate hifiasm
+
+hifi_reads=dd_as111_100X.fastq.gz
+hic_r1=23ddas111_1327065_S3HiC_R1.fastq.gz
+hic_r2=23ddas111_1327065_S3HiC_R2.fastq.gz
+outfile=dd_as111_100x_assembly
+
+echo "HiFi Reads: $hifi_reads"
+echo "HiC Read 1: $hic_r1"
+echo "HiC Read 2: $hic_r2"
+
+hifiasm \
+        -o $outfile \
+        -t 48 \
+        --hg-size 49m  \
+        --n-hap 1 \
+        --h1 $hic_r1 \
+        --h2 $hic_r2 \
+        $hifi_reads \
+        >& hifiasm_dd_as111_100x.log
+```
+* -t is number of threads to use
+* --hg_size is estimated haploid genome size used for inferring read coverage [auto]
+* --n-hap is assumption of haplotype number.
+* --h1 is the file of forward reads of HiC
+* --h2 is the file of reverse reads of HiC
+
+## BBMap
+
+## Compleasm
+
+## FCS-GX: NCBI Contaminant Screen
+
+## FCS-ADAPTOR: NCBI Adapter Screen
