@@ -100,7 +100,10 @@ cd /lustre/isaac/proj/UTK0318
 * In person and recorded.
 * Slides:
 * Reading
-* Lab: Long Reads II - 
+  * [Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm](https://www.nature.com/articles/s41592-020-01056-5) Cheng et al 2021
+* Lab: Long Reads II - Go back to previous lab to revisit qualimap and finish up looking at IGV
+  * [[Genome Assembly]]
 * Class & Lab Recording - coming soon
+
 
 
