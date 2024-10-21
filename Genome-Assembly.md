@@ -48,6 +48,7 @@ hifiasm \
         $hifi_reads \
         >& hifiasm_dd_as111_100x.log
 ```
+This took 18 minutes for me. More info on parameters:
 * -t is number of threads to use
 * --hg_size is estimated haploid genome size used for inferring read coverage [auto]
 * --n-hap is assumption of haplotype number.
@@ -107,6 +108,8 @@ compleasm \
                 -t 10 \
                 -l fungi
 ```
+This took 26 minutes for me. Check out results in `dd_as111_100x_assembly.hic.p_ctg.compleasm/summary.txt`
+
 
 ## FCS-GX: NCBI Contaminant Screen
 
