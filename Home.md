@@ -3,6 +3,8 @@ Welcome to EPP622, Fall 2024!
 
 [Syllabus Version 1](https://docs.google.com/document/d/1-FMBLeK94SaN2WR3EV2tai4k7xH_i_bF/edit?usp=sharing&ouid=117671002449312371819&rtpof=true&sd=true)
 
+[Final Project](https://github.com/mestato/EPP622_2024/wiki/Final-Project)
+
 ## Quick Log In
 ```
 ssh username@sphinx.ag.utk.edu
