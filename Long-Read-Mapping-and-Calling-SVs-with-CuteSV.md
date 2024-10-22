@@ -170,4 +170,23 @@ Check out
 * insertion at 140743907
 * duplication at 140567563 (for example find line with `grep 'SVTYPE=DUP' CherBrave_Run1.gt.vcf | tail -n 1`)
 
+## Visidata
 
+Cool tool to look at tab-delimited files on command line.
+
+Install
+```
+conda create -n visidata visidata
+```
+
+Check out our vcf file
+```
+conda activate visidata
+vd -f 
+```
+* q to quit application
+* up, down, left, right arrows to move around
+* Enter to look at fields for a single line, q to exit that detail view
+* /pattern to search, n to move to next match, escape to stop searching
+
+[Visidata Mman page](https://www.visidata.org/man/)
