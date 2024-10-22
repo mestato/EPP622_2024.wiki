@@ -115,7 +115,3 @@ compleasm \
 ```
 This took 26 minutes for me. Check out results in `dd_as111_100x_assembly.hic.p_ctg.compleasm/summary.txt`
 
-
-## FCS-GX: NCBI Contaminant Screen
-
-## FCS-ADAPTOR: NCBI Adapter Screen
