@@ -55,6 +55,9 @@ This took 18 minutes for me. More info on parameters:
 * --h1 is the file of forward reads of HiC
 * --h2 is the file of reverse reads of HiC
 
+See [the hifiasm documentation](https://hifiasm.readthedocs.io/en/latest/interpreting-output.html#interpreting-output) learn more about the output files and the gfa format. 
+
+
 To explore the assembly, we need to convert from gfa to fasta format. A tool, gfatools, is available for this. Its very fast, so we do not need to create a submission script.
 
 ```
