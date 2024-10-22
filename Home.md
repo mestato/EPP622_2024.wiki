@@ -105,8 +105,11 @@ cd /lustre/isaac/proj/UTK0318
 * Reading
   * [Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm](https://www.nature.com/articles/s41592-020-01056-5) Cheng et al 2021
   * [Pan-genomics in the human genome era](https://www.nature.com/articles/s41576-020-0210-7)
-* Lab: Long Reads II - Go back to previous lab to revisit qualimap, stats, and finish up looking at IGV
-  * Long Reads III - [[Genome Assembly]]
+* Lab: Long Reads II - Go back to previous lab to revisit
+   * qualimap stats
+   * visidata
+   * IGV
+* Lab: Long Reads III - [[Genome Assembly]]
 * Class & Lab Recording - coming soon
 
 
