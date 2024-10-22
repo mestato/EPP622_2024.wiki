@@ -169,6 +169,5 @@ Check out
 * deletion at 140743245
 * insertion at 140743907
 * duplication at 140567563 (for example find line with `grep 'SVTYPE=DUP' CherBrave_Run1.gt.vcf | tail -n 1`)
-* inversion at 140119822
 
 
