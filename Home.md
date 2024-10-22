@@ -110,7 +110,7 @@ cd /lustre/isaac/proj/UTK0318
    * visidata
    * IGV
 * Lab: Long Reads III - [[Genome Assembly]]
-* Class & Lab Recording - coming soon
+* [Class & Lab Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=57f0270f-a593-4f79-a5f7-b211014b1680)
 
 
 
