@@ -62,6 +62,7 @@ To explore the assembly, we need to convert from gfa to fasta format. A tool, gf
 
 ```
 conda create -n gfatools bioconda::gfatools
+conda activate gfatools
 for GFA in *.p_ctg.gfa; do
         OUT=$(echo $GFA | sed 's/.gfa/.fasta/')
         gfatools gfa2fa $GFA > $OUT
@@ -73,6 +74,7 @@ done
 Install and run
 ```
 conda create -n bbmap bioconda::bbmap
+conda activate bbmap
 stats.sh in=dd_as111_100x_assembly.hic.p_ctg.fasta > dd_as111_100x_assembly.hic.p_ctg.stats
 
 ```
