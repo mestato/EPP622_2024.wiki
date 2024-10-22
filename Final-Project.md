@@ -15,7 +15,7 @@ An additional 14 points of your final grade is for providing feedback for other 
 
 ## Grading rubric
 
-### For the one page project proposal
+### For the one page project proposal (10 points)
 
 Describe your question, dataset, and general methodology plan. This should be equivalent in scope to one of our tests (not too big, not too small, doable in about 3 weeks). You may do something similar to our course labs (variant calling, genome assembly, etc) or something new (RNASeq differential gene expression). If you do not have your own data or an idea of where to get some, let me know and we can find some.
 
@@ -27,11 +27,11 @@ _**Final reports will be examined for plagiarism and/or copied text via iThentic
 
 Minimum Requirements (10 points)
 * Student made reasonable progress toward the stated goal from the proposal. If the project is not completed, there should have been a solid attempt with significant effort put forth to make progress, and an explanation of the problem given in the document. Because we have 4 in class sessions and I am available for meetings during the project time period, small bugs or easily solvable impediments will not be considered sufficient for not completing the project.
-* At least one page, single spaced (figures can be added as extra pages, text can go over if you want)
+* At least one page, single spaced (figures and tables can be added as extra pages, text can go over if you want)
 * Proper scientific citations for the data (if published), any preliminary/background information, and all software/bioinformatics approaches
 * Scientific language used throughout (this should read like a manuscript, not a set of bullet points or a casual email)
 * Proper grammar. If you need help with this, there is a [Student Writing Center](https://writingcenter.utk.edu/).
-* Sections should include Background, Methods, Results and Conclusions
+* Sections should include Background, Methods, Results and Conclusions/Further Work
 
 Organization and Formatting (5 points)
 * 5 - Excellent - points are ordered within sections, flow of logic for the project is clear
@@ -58,7 +58,7 @@ Results and Conclusions (5 points)
 * 0 - No Points - Results and/or conclusion missing
 
 
-### For the code and/or methodology documentation ("lab notebook")
+### For the code and/or methodology documentation ("lab notebook") (30 points)
 
 We discussed reproducible research in class. For your final project, I want to see the principles of reproducibility being followed. This means turning in the same type of Github "lab notebook" we used for Tests 2 and 3:
 
@@ -81,7 +81,7 @@ Grades will be determined by this rubric:
 
 Your oral presentation may be in advance of the project due date. If you are not done, please give a presentation based on the project you selected, the planned methods, the work you have accomplished so far, and any difficulties you have encountered. 
 
-You should aim for 8 minutes to present, 2 minutes for 1-2 questions.
+You should aim for **6 minutes to present, 2 minutes for 1-2 questions**.
 
 * 10 - Excellent - Clear, logical explanation of the project, including brief background, methods, results and conclusions. Eye contact with audience, good use of slides as visuals without reading from them, slides do not contain grammatical errors. Poised, clear voice. Answers questions fully, demonstrates knowledge of subject. Good use of time.
 * 7 - Good - Explanation of the project is mostly understandable, and all sections are present. Occasional eye contact, some but not extensive reading from slides, very few errors on slides. Clear voice. Provides general answers to questions but not necessarily totally thorough. Up to 2 minutes too long or too short.
@@ -89,7 +89,7 @@ You should aim for 8 minutes to present, 2 minutes for 1-2 questions.
 * 0 - No Points - No presentation given.
 
 
-## Peer grading process
+## Peer grading process (20 points)
 
 20 of the points for your final project will be taken from the grades your peers give you. They will be averaged to provide this final point value.
 
@@ -101,28 +101,29 @@ Your participation in grading peers is also part of your final grade (14%). When
 
 
 ## Presentation time slots
+6 minutes to present, 2 minutes for 1-2 questions
 
-**Tuesday November 26th, 2:30-4:00
+**Tuesday November 26th
+* 2:30 MENGLING HE
+* 2:38 HANNAH TEDDLETON
+* 2:46 SANSKRITI ACHARYA
+* 2:54 SERENITY JONES
+* 3:02 ERIN VAN BERKEL
+* 3:10 JAMES ULMER
+* 3:18 CHARLES DAWE
+* 3:26 ANDREW REED
 
-* 2:30 
-* 2:40 
-* 2:50
-* 3:00
-* 3:10
-* 3:30 
-* 3:40
-* 3:50
 
-
-**Tuesay December 3rd, 2:30-4:00
-* 2:30 
-* 2:40 
-* 2:50
-* 3:00
-* 3:10
-* 3:30 
-* 3:40
-* 3:50
+**Tuesay December 3rd
+* 2:30 MARISSA NUFER
+* 2:38 STEFANIE MENEZES DE MOURA
+* 2:46 ALINA POKHREL
+* 2:54 MAKHALI VOSS
+* 3:02 MARIA CABALLERO ARAGON
+* 3:10 KATIE WOOD
+* 3:18 REBECCA KRAUS
+* 3:26 PATRICK SISLER
+* 3:34 ADITI
 
 
 
