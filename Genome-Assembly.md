@@ -117,3 +117,23 @@ compleasm \
 ```
 This took 26 minutes for me. Check out results in `dd_as111_100x_assembly.hic.p_ctg.compleasm/summary.txt`
 
+## Find the mitochondrial genome
+
+The assembly includes the mitochondrial genome and the nuclear genome. To find the mitochondrial genome, we will use minimap2 - it doesn't just align reads to assemblies, it can also align assemblies (or genomes) to each other.
+
+Lets create the analysis directory and link to the files. We already have the mt genome, so we can use it (if you don't have it already, you could align to a mt genome from a related organism). 
+
+```
+mkdir 3_mt
+cd 3_mt
+ln -s ../../../raw_data/dd_100X_oatk.mito.ctg.fasta .
+ln -s ../1_hifiasm/dd_as111_100x_assembly.hic.p_ctg.fasta .
+```
+
+This is super fast, its ok to do on the log in node
+```
+conda activate minimap2
+minimap2 -x asm5 dd_as111_100x_assembly.hic.p_ctg.fasta dd_100X_oatk.mito.ctg.fasta >assembly-vs-mito.minimap2.paf
+```
+
+More info on [minimap2 settings](https://github.com/lh3/minimap2) and [paf format](https://github.com/lh3/minimap2?tab=readme-ov-file#paftools)
