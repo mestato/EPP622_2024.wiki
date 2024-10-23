@@ -112,5 +112,8 @@ cd /lustre/isaac/proj/UTK0318
 * Lab: Long Reads III - [[Genome Assembly]]
 * [Class & Lab Recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=57f0270f-a593-4f79-a5f7-b211014b1680)
 
-
-
+### Class 19. Thursday October 23 - DMPs and Long Reads IV
+* In person and recorded.
+* Slides:
+* Reading
+* Lab: Long Reads III - Finish Up
