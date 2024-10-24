@@ -115,5 +115,4 @@ cd /lustre/isaac/proj/UTK0318
 ### Class 19. Thursday October 23 - DMPs and Long Reads IV
 * In person and recorded.
 * Slides: [Data Management Plans](https://docs.google.com/presentation/d/1jhydnVbiWgCUZfkHiXyvnh-idS_Ysoj89xe7VDifrlg/edit?usp=sharing)
-* Reading
 * Lab: Long Reads III - Finish Up
