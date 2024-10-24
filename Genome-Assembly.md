@@ -90,6 +90,8 @@ conda create -n compleasm bioconda::compleasm
 ```
 Link to the file
 ```
+mkdir 2_compleasm
+cd 2_compleasm
 ln -s ../1_hifiasm/dd_as111_100x_assembly.hic.p_ctg.fasta .
 ```
 
