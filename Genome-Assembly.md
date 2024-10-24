@@ -110,6 +110,7 @@ Script
 
 eval "$(conda shell.bash hook)"
 conda activate compleasm
+compleasm download fungi
 compleasm \
                 run \
                 -a dd_as111_100x_assembly.hic.p_ctg.fasta \
