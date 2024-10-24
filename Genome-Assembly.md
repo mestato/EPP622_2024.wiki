@@ -137,3 +137,7 @@ minimap2 -x asm5 dd_as111_100x_assembly.hic.p_ctg.fasta dd_100X_oatk.mito.ctg.fa
 ```
 
 More info on [minimap2 settings](https://github.com/lh3/minimap2) and [paf format](https://github.com/lh3/minimap2?tab=readme-ov-file#paftools)
+
+## Look at contig graph
+
+We can use [Bandage](https://github.com/rrwick/Bandage/wiki) - you'll have to run on your laptop.
