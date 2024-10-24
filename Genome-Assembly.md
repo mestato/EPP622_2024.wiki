@@ -136,7 +136,7 @@ conda activate minimap2
 minimap2 -x asm5 dd_as111_100x_assembly.hic.p_ctg.fasta dd_100X_oatk.mito.ctg.fasta >assembly-vs-mito.minimap2.paf
 ```
 
-More info on [minimap2 settings](https://github.com/lh3/minimap2) and [paf format](https://github.com/lh3/minimap2?tab=readme-ov-file#paftools)
+More info on [minimap2 settings](https://github.com/lh3/minimap2) and [paf format](https://github.com/lh3/miniasm/blob/master/PAF.md)
 
 ## Look at contig graph
 
