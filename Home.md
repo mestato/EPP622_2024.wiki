@@ -116,3 +116,4 @@ cd /lustre/isaac/proj/UTK0318
 * In person and recorded.
 * Slides: [Data Management Plans](https://docs.google.com/presentation/d/1jhydnVbiWgCUZfkHiXyvnh-idS_Ysoj89xe7VDifrlg/edit?usp=sharing)
 * Lab: Long Reads III - Finish Up
+* [Class and lab recording](https://utk.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=5287461f-545b-4c0a-ae25-b2140002399d)
