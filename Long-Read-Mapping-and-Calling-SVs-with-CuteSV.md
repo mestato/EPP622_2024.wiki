@@ -146,7 +146,7 @@ This was super fast! Less than one minute for me.
 
 Now lets get some stats. We're going to use [SURVIVOR](https://github.com/fritzsedlazeck/SURVIVOR), which does lots of nifty things for structural variants. Its super fast, so we won't bother with a slurm script
 ```
-conda create -n minimap2 bioconda::minimap2
+conda create -n survivor bioconda::survivor
 conda activate survivor
 SURVIVOR stats
 SURVIVOR stats CherBrave_Run1.gt.vcf -1 -1 -1 CherBrave_Run1.gt.vcf.stats
