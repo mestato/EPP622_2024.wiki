@@ -4,6 +4,7 @@ Welcome to EPP622, Fall 2024!
 [Syllabus Version 1](https://docs.google.com/document/d/1-FMBLeK94SaN2WR3EV2tai4k7xH_i_bF/edit?usp=sharing&ouid=117671002449312371819&rtpof=true&sd=true)
 
 [Final Project](https://github.com/mestato/EPP622_2024/wiki/Final-Project)
+* [Peer Review Form for 11/26](https://forms.gle/4egi8sS8BxjMA3My7) - Fill out and submit to get credit for peer reviewing!
 
 ## Quick Log In
 ```
