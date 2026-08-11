@@ -2,7 +2,7 @@
 * In person and recorded.
 * Bioinformatics - what is it and where did it come from? [Slides](https://docs.google.com/presentation/d/1sgBG19exSznuIj0HNufhdBB-A_SvysKIlbnXWsknYcg/edit#slide=id.p)
 * Lab: 
-  * Apple - Terminal
+  * Apple - Terminal (native) or [iTerm](https://iterm2.com/)
   * Windows - [Mobaxterm](https://mobaxterm.mobatek.net/) - Use portable edition
   * [[Get on Sphinx]]
   * Software Carpentry
